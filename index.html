@@ -29,10 +29,10 @@
 <style>
 /* Layout: full-screen WebGL canvas; HUD pinned to corners; menu/shop as top + bottom bands so the 3D runner stays visible in the middle */
 :root{
---ink:#fff8ef; --muted:#e9d6c4; --shade:#1a1020; --sun:#ffc24a; --sunDeep:#b97800; --brick:#d2552f; --steel:#7fd3d0;
---display:'Bungee', 'Impact', system-ui, sans-serif;
---body:'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
-color-scheme:dark;
+  --ink:#fff8ef; --muted:#e9d6c4; --shade:#1a1020; --sun:#ffc24a; --sunDeep:#b97800; --brick:#d2552f; --steel:#7fd3d0;
+  --display:'Bungee', 'Impact', system-ui, sans-serif;
+  --body:'Rubik', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme:dark;
 }
 html,body{height:100%}
 [hidden]{display:none!important}
@@ -40,7 +40,7 @@ body{background:var(--shade);color:var(--ink);font-family:var(--body);overflow:h
 #app{position:relative;height:100%;width:100%;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
 canvas{display:block;width:100%;height:100%}
 .hud{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:max(16px, env(safe-area-inset-left,0px));right:max(16px, env(safe-area-inset-right,0px));
-display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
+  display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none}
 .stat{font-family:var(--display);font-size:clamp(20px,4.8vw,30px);line-height:1;text-shadow:0 2px 0 #0009, 0 0 18px #0006;font-variant-numeric:tabular-nums}
 .stat small{display:block;font-family:var(--body);font-weight:800;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-bottom:4px;text-shadow:0 1px 2px #000a}
 .right{display:flex;gap:12px;align-items:flex-start}
@@ -50,15 +50,16 @@ display:flex;justify-content:space-between;align-items:flex-start;gap:12px;point
 .toast{position:absolute;left:50%;top:34%;transform:translate(-50%,-50%);font-family:var(--display);font-size:22px;color:#ff6a4a;text-shadow:0 2px 0 #000,0 0 18px #ff6a4a;pointer-events:none;opacity:0;transition:opacity .2s;white-space:nowrap}
 .toast.on{opacity:1}
 button:focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+
 /* screens */
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;
-padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px, env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px, env(safe-area-inset-left,0px));
-background:linear-gradient(#140a1ccc, #140a1c00 32%, #140a1c00 55%, #140a1cee)}
+  padding:calc(env(safe-area-inset-top,0px) + 20px) max(16px, env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(16px, env(safe-area-inset-left,0px));
+  background:linear-gradient(#140a1ccc, #140a1c00 32%, #140a1c00 55%, #140a1cee)}
 .screen > *{pointer-events:auto}
 .top{text-align:center;display:grid;gap:8px;justify-items:center}
 .bottom{display:grid;gap:12px;justify-items:center;max-width:460px;width:100%;margin:0 auto}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(42px,11vw,76px);line-height:.92;margin:0;color:var(--sun);
-text-shadow:0 4px 0 var(--brick), 0 8px 0 #000, 0 0 40px #ffb24a66;text-wrap:balance}
+  text-shadow:0 4px 0 var(--brick), 0 8px 0 #000, 0 0 40px #ffb24a66;text-wrap:balance}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(28px,8vw,44px);margin:0;color:var(--ink);text-shadow:0 3px 0 #000}
 .tag{margin:0;color:var(--muted);font-size:14px;max-width:34ch;line-height:1.45;text-shadow:0 1px 3px #000}
 .wallet{display:inline-flex;align-items:center;gap:8px;background:#000a;border:1px solid #ffc24a55;border-radius:999px;padding:7px 14px 7px 8px;font:800 16px var(--body);color:var(--sun);font-variant-numeric:tabular-nums}
@@ -76,6 +77,7 @@ kbd{font:700 11px var(--body);background:#ffffff22;border:1px solid #ffffff44;bo
 .results b{display:block;font-family:var(--display);font-weight:400;font-size:22px;font-variant-numeric:tabular-nums}
 .results span{font-size:11px;letter-spacing:.12em;color:var(--muted)}
 .newbest{color:var(--steel);font-weight:800;letter-spacing:.12em;font-size:13px}
+
 /* shop */
 .shopHead{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%}
 .shopHead h2{font-size:clamp(24px,6vw,34px)}
@@ -96,7 +98,7 @@ kbd{font:700 11px var(--body);background:#ffffff22;border:1px solid #ffffff44;bo
 .chip i{grid-column:1 / -1;height:4px;border-radius:2px;background:#ffffff26;overflow:hidden;display:block}
 .chip i b{display:block;height:100%;border-radius:2px}
 .boardBtn{position:absolute;right:max(16px, env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);display:flex;align-items:center;gap:8px;
-padding:10px 14px;border-radius:16px;border:2px solid #22d3ee;background:#06263acc;color:var(--ink);font:800 13px var(--body);letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(6px)}
+  padding:10px 14px;border-radius:16px;border:2px solid #22d3ee;background:#06263acc;color:var(--ink);font:800 13px var(--body);letter-spacing:.08em;cursor:pointer;backdrop-filter:blur(6px)}
 .boardBtn b{background:#22d3ee;color:#04212e;border-radius:8px;padding:2px 7px;font-variant-numeric:tabular-nums}
 .boardBtn .bIcon{width:26px;height:9px;border-radius:5px;background:linear-gradient(90deg,#0b1f3a,#3a1460);box-shadow:0 3px 8px #22d3ee}
 .boardBtn:disabled{opacity:.4;cursor:default}
@@ -141,97 +143,105 @@ padding:10px 14px;border-radius:16px;border:2px solid #22d3ee;background:#06263a
 .maker select option{color:#111}
 @media (prefers-reduced-motion: reduce){.btn{transition:none}}
 </style>
+
 <div id="app">
-<canvas id="c" aria-label="Oyun alanı"></canvas>
-<div class="hud" id="hud" hidden>
-<div class="stat"><small>SKOR</small><span id="score">0</span></div>
-<div class="right">
-<div class="stat gemsStat"><small>ELMAS</small><span id="gems">0</span></div>
-<div class="stat coins"><small>JETON</small><span id="coins">0</span></div>
-<button class="iconbtn" id="pauseBtn" aria-label="Duraklat">II</button>
+  <canvas id="c" aria-label="Oyun alanı"></canvas>
+
+  <div class="hud" id="hud" hidden>
+    <div class="stat"><small>SKOR</small><span id="score">0</span></div>
+    <div class="right">
+      <div class="stat gemsStat"><small>ELMAS</small><span id="gems">0</span></div>
+      <div class="stat coins"><small>JETON</small><span id="coins">0</span></div>
+      <button class="iconbtn" id="pauseBtn" aria-label="Duraklat">II</button>
+    </div>
+  </div>
+  <div class="mult" id="mult" hidden>×1 ÇARPAN</div>
+  <div class="toast" id="stumble">TÖKEZLEDİN!</div>
+  <div class="chips" id="chips" hidden></div>
+  <button class="boardBtn" id="boardBtn" hidden aria-label="Uçan kaykayı kullan"><span class="bIcon"></span><span>KAYKAY</span><b id="boardCount">0</b></button>
+
+  <section class="screen" id="menu">
+    <div class="top">
+      <div class="wallets"><div class="wallet"><span class="coin"></span><span class="walletAmt">0</span></div><div class="wallet gemw"><span class="gem"></span><span class="gemAmt">0</span></div></div>
+      <div class="ny">🎄 YILBAŞI ÖZEL ❄️</div><h1>RAY'DA<br>KOŞU</h1>
+    </div>
+    <div class="mid">
+      <button class="arrow" id="prevChar" type="button" aria-label="Önceki karakter">◀</button>
+      <div class="charTag"><small>KARAKTER</small><b id="charName">Sokak Koşucusu</b></div>
+      <button class="arrow" id="nextChar" type="button" aria-label="Sonraki karakter">▶</button>
+    </div>
+    <div class="bottom">
+      <div class="menuRow">
+        <button class="round" id="shopBtn" type="button"><i>🛍️</i>MAĞAZA</button>
+        <button class="btn play" id="startBtn">OYNA</button>
+        <button class="round" id="sensBtn" type="button"><i>⚙️</i>Hassasiyet: Orta</button>
+      </div>
+      <div class="keys" id="bestTxt"></div>
+      <div class="keys"><span><kbd>←</kbd><kbd>→</kbd> şerit</span><span><kbd>↑</kbd> zıpla</span><span><kbd>↓</kbd> kay</span><span><kbd>K</kbd> kaykay</span></div>
+      <div class="keys" id="saveNote">İlerlemen yükleniyor…</div>
+    </div>
+  </section>
+
+  <section class="screen" id="shop" hidden>
+    <div class="top">
+      <div class="shopHead">
+        <button class="iconbtn" id="shopBack" aria-label="Geri">←</button>
+        <h2>MAĞAZA</h2>
+        <div class="wallets"><div class="wallet"><span class="coin"></span><span class="walletAmt">0</span></div><div class="wallet gemw"><span class="gem"></span><span class="gemAmt">0</span></div></div>
+      </div>
+    </div>
+    <div class="bottom">
+      <div class="tabs"><button class="tab sel" data-tab="cost">KOSTÜMLER</button><button class="tab" data-tab="pow">GÜÇLER</button><button class="tab" data-tab="code">KOD</button></div>
+      <div class="pane" id="costPane">
+        <div class="costName" id="costName">Sokak Koşucusu</div>
+        <div class="costMeta" id="costMeta"></div>
+        <div class="cards" id="cards"></div>
+        <div class="row"><button class="btn" id="buyBtn">GİY</button></div>
+        <div class="maker" id="maker"></div>
+      </div>
+      <div class="pane ups" id="powPane" hidden></div>
+      <div class="pane" id="codePane" hidden>
+        <div class="codeBox">
+          <h3>KOD GİR</h3>
+          <label for="codeIn">Kod</label>
+          <input id="codeIn" inputmode="numeric" maxlength="8" placeholder="Kodu yaz" autocomplete="off">
+          <label for="amtIn">Kaç jeton ve elmas istiyorsun?</label>
+          <input id="amtIn" type="number" min="1" max="1000000" value="1000">
+          <button class="btn" id="codeBtn" type="button">KULLAN</button>
+          <div class="codeMsg" id="codeMsg"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="pause" hidden>
+    <div class="top"><h2>MOLA</h2></div>
+    <div class="bottom"><div class="row"><button class="btn" id="resumeBtn">DEVAM</button><button class="btn alt" id="quitBtn">MENÜ</button></div></div>
+  </section>
+
+  <section class="screen" id="revive" hidden>
+    <div class="top"><h2>ÇARPTIN!</h2><p class="tag">Elmasla kaldığın yerden devam et</p></div>
+    <div class="bottom">
+      <div class="ring" id="reviveRing"><span id="reviveTimer">5</span></div>
+      <div class="wallet gemw"><span class="gem"></span><span class="gemAmt">0</span></div>
+      <div class="row"><button class="btn gemBtn" id="reviveBtn">DEVAM · 1 ELMAS</button><button class="btn alt" id="giveUpBtn">BİTİR</button></div>
+    </div>
+  </section>
+
+  <section class="screen" id="over" hidden>
+    <div class="top"><h2>YAKALANDIN!</h2><div class="newbest" id="newBest" hidden>YENİ REKOR!</div></div>
+    <div class="bottom">
+      <div class="results">
+        <div><b id="rScore">0</b><span>SKOR</span></div>
+        <div><b id="rCoins">0</b><span>JETON</span></div>
+        <div><b id="rBest">0</b><span>REKOR</span></div>
+      </div>
+      <div class="wallets"><div class="wallet"><span class="coin"></span><span class="walletAmt">0</span></div><div class="wallet gemw"><span class="gem"></span><span class="gemAmt">0</span></div></div>
+      <div class="row"><button class="btn" id="againBtn">TEKRAR</button><button class="btn alt" id="overShop">MAĞAZA</button></div>
+    </div>
+  </section>
 </div>
-</div>
-<div class="mult" id="mult" hidden>×1 ÇARPAN</div>
-<div class="toast" id="stumble">TÖKEZLEDİN!</div>
-<div class="chips" id="chips" hidden></div>
-<button class="boardBtn" id="boardBtn" hidden aria-label="Uçan kaykayı kullan"><span class="bIcon"></span><span>KAYKAY</span><b id="boardCount">0</b></button>
-<section class="screen" id="menu">
-<div class="top">
-<div class="wallets"><div class="wallet"><span class="coin"></span><span class="walletAmt">0</span></div><div class="wallet gemw"><span class="gem"></span><span class="gemAmt">0</span></div></div>
-<div class="ny">🎄 YILBAŞI ÖZEL ❄️</div><h1>RAY'DA<br>KOŞU</h1>
-</div>
-<div class="mid">
-<button class="arrow" id="prevChar" type="button" aria-label="Önceki karakter">◀</button>
-<div class="charTag"><small>KARAKTER</small><b id="charName">Sokak Koşucusu</b></div>
-<button class="arrow" id="nextChar" type="button" aria-label="Sonraki karakter">▶</button>
-</div>
-<div class="bottom">
-<div class="menuRow">
-<button class="round" id="shopBtn" type="button"><i>🛍️</i>MAĞAZA</button>
-<button class="btn play" id="startBtn">OYNA</button>
-<button class="round" id="sensBtn" type="button"><i>⚙️</i>Hassasiyet: Orta</button>
-</div>
-<div class="keys" id="bestTxt"></div>
-<div class="keys"><span><kbd>←</kbd><kbd>→</kbd> şerit</span><span><kbd>↑</kbd> zıpla</span><span><kbd>↓</kbd> kay</span><span><kbd>K</kbd> kaykay</span></div>
-<div class="keys" id="saveNote">İlerlemen yükleniyor…</div>
-</div>
-</section>
-<section class="screen" id="shop" hidden>
-<div class="top">
-<div class="shopHead">
-<button class="iconbtn" id="shopBack" aria-label="Geri">←</button>
-<h2>MAĞAZA</h2>
-<div class="wallets"><div class="wallet"><span class="coin"></span><span class="walletAmt">0</span></div><div class="wallet gemw"><span class="gem"></span><span class="gemAmt">0</span></div></div>
-</div>
-</div>
-<div class="bottom">
-<div class="tabs"><button class="tab sel" data-tab="cost">KOSTÜMLER</button><button class="tab" data-tab="pow">GÜÇLER</button><button class="tab" data-tab="code">KOD</button></div>
-<div class="pane" id="costPane">
-<div class="costName" id="costName">Sokak Koşucusu</div>
-<div class="costMeta" id="costMeta"></div>
-<div class="cards" id="cards"></div>
-<div class="row"><button class="btn" id="buyBtn">GİY</button></div>
-<div class="maker" id="maker"></div>
-</div>
-<div class="pane ups" id="powPane" hidden></div>
-<div class="pane" id="codePane" hidden>
-<div class="codeBox">
-<h3>KOD GİR</h3>
-<label for="codeIn">Kod</label>
-<input id="codeIn" inputmode="numeric" maxlength="8" placeholder="Kodu yaz" autocomplete="off">
-<label for="amtIn">Kaç jeton ve elmas istiyorsun?</label>
-<input id="amtIn" type="number" min="1" max="1000000" value="1000">
-<button class="btn" id="codeBtn" type="button">KULLAN</button>
-<div class="codeMsg" id="codeMsg"></div>
-</div>
-</div>
-</div>
-</section>
-<section class="screen" id="pause" hidden>
-<div class="top"><h2>MOLA</h2></div>
-<div class="bottom"><div class="row"><button class="btn" id="resumeBtn">DEVAM</button><button class="btn alt" id="quitBtn">MENÜ</button></div></div>
-</section>
-<section class="screen" id="revive" hidden>
-<div class="top"><h2>ÇARPTIN!</h2><p class="tag">Elmasla kaldığın yerden devam et</p></div>
-<div class="bottom">
-<div class="ring" id="reviveRing"><span id="reviveTimer">5</span></div>
-<div class="wallet gemw"><span class="gem"></span><span class="gemAmt">0</span></div>
-<div class="row"><button class="btn gemBtn" id="reviveBtn">DEVAM · 1 ELMAS</button><button class="btn alt" id="giveUpBtn">BİTİR</button></div>
-</div>
-</section>
-<section class="screen" id="over" hidden>
-<div class="top"><h2>YAKALANDIN!</h2><div class="newbest" id="newBest" hidden>YENİ REKOR!</div></div>
-<div class="bottom">
-<div class="results">
-<div><b id="rScore">0</b><span>SKOR</span></div>
-<div><b id="rCoins">0</b><span>JETON</span></div>
-<div><b id="rBest">0</b><span>REKOR</span></div>
-</div>
-<div class="wallets"><div class="wallet"><span class="coin"></span><span class="walletAmt">0</span></div><div class="wallet gemw"><span class="gem"></span><span class="gemAmt">0</span></div></div>
-<div class="row"><button class="btn" id="againBtn">TEKRAR</button><button class="btn alt" id="overShop">MAĞAZA</button></div>
-</div>
-</section>
-</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (() => {
@@ -241,6 +251,7 @@ if (!window.THREE) { document.getElementById('app').innerHTML = '<div class="err
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance' }); }
 catch (e) { document.getElementById('app').innerHTML = '<div class="err">Tarayıcın WebGL desteklemiyor, oyun açılamadı.</div>'; return; }
+
 const MOBILE = Math.min(screen.width, screen.height) < 700;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 1.75));
 renderer.outputEncoding = THREE.sRGBEncoding;
@@ -250,33 +261,41 @@ renderer.setClearColor(0x000000, 1);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const ANISO = renderer.capabilities.getMaxAnisotropy();
+
 const scene = new THREE.Scene();
 const HORIZON = new THREE.Color('#6f8fc0');
 scene.fog = new THREE.Fog(HORIZON, 55, 185);
 const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 600);
+
+// ---------- Sky ----------
 const skyMat = new THREE.ShaderMaterial({
-side: THREE.BackSide, depthWrite: false, fog: false,
-uniforms: { top: { value: new THREE.Color('#1b3568') }, hor: { value: new THREE.Color('#6f8fc0') }, bot: { value: new THREE.Color('#4a5f86') }, glow: { value: new THREE.Color('#b8c8e0') } },
-vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-fragmentShader: `uniform vec3 top; uniform vec3 hor; uniform vec3 bot; uniform vec3 glow; varying vec3 vD;
-void main(){ float h = vD.y; vec3 c = h > 0. ? mix(hor, top, pow(smoothstep(0., .55, h), .8)) : mix(hor, bot, smoothstep(0., -.15, h));
-float s = max(dot(vD, normalize(vec3(-.35, .08, -1.))), 0.); c += glow * (pow(s, 6.) * .45 + pow(s, 60.) * .8);
-gl_FragColor = vec4(c, 1.); }`
+  side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { top: { value: new THREE.Color('#1b3568') }, hor: { value: new THREE.Color('#6f8fc0') }, bot: { value: new THREE.Color('#4a5f86') }, glow: { value: new THREE.Color('#b8c8e0') } },
+  vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+  fragmentShader: `uniform vec3 top; uniform vec3 hor; uniform vec3 bot; uniform vec3 glow; varying vec3 vD;
+    void main(){ float h = vD.y; vec3 c = h > 0. ? mix(hor, top, pow(smoothstep(0., .55, h), .8)) : mix(hor, bot, smoothstep(0., -.15, h));
+      float s = max(dot(vD, normalize(vec3(-.35, .08, -1.))), 0.); c += glow * (pow(s, 6.) * .45 + pow(s, 60.) * .8);
+      gl_FragColor = vec4(c, 1.); }`
 });
 const sky = new THREE.Mesh(new THREE.SphereGeometry(450, 32, 16), skyMat);
 scene.add(sky);
+// environment reflections from the sky
+// Sabit parlaklık: ortam haritası, cihazdan bağımsız (RGBE kodlu, sabit) üretilir.
+// Önceden ham renk yazıldığı için bazı GPU'larda ortam ışığı aşırı parlak çıkıyordu.
 {
-try {
-const envMat = skyMat.clone();
-envMat.fragmentShader = envMat.fragmentShader
-.replace('gl_FragColor = vec4(c, 1.);', 'gl_FragColor = vec4(min(c, vec3(1.0)) * 0.45, 1.0); gl_FragColor = linearToOutputTexel(gl_FragColor);');
-const envScene = new THREE.Scene();
-envScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), envMat));
-const pm = new THREE.PMREMGenerator(renderer);
-scene.environment = pm.fromScene(envScene, 0.04).texture;
-pm.dispose();
-} catch (e) { scene.environment = null; }
+  try {
+    const envMat = skyMat.clone();
+    envMat.fragmentShader = envMat.fragmentShader
+      .replace('gl_FragColor = vec4(c, 1.);', 'gl_FragColor = vec4(min(c, vec3(1.0)) * 0.45, 1.0); gl_FragColor = linearToOutputTexel(gl_FragColor);');
+    const envScene = new THREE.Scene();
+    envScene.add(new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), envMat));
+    const pm = new THREE.PMREMGenerator(renderer);
+    scene.environment = pm.fromScene(envScene, 0.04).texture;
+    pm.dispose();
+  } catch (e) { scene.environment = null; }
 }
+
+// ---------- Lights ----------
 scene.add(new THREE.HemisphereLight(0xb5c8ee, 0x4a3a30, 0.5));
 const sun = new THREE.DirectionalLight(0xffe8cc, 1.7);
 sun.castShadow = true;
@@ -284,176 +303,188 @@ sun.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 26, bottom: -26, near: 1, far: 140 });
 sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
 scene.add(sun); scene.add(sun.target);
+
+// ---------- Texture helpers ----------
 const R = Math.random;
 function tex(w, h, draw, rx = 1, ry = 1, srgb = true){
-const c = document.createElement('canvas'); c.width = w; c.height = h;
-draw(c.getContext('2d'), w, h);
-const t = new THREE.CanvasTexture(c);
-t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = ANISO;
-if (srgb) t.encoding = THREE.sRGBEncoding;
-return t;
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = ANISO;
+  if (srgb) t.encoding = THREE.sRGBEncoding;
+  return t;
 }
 function speckle(g, w, h, n, cols, s0, s1, a0 = .5, a1 = 1){
-for (let i = 0; i < n; i++){ g.globalAlpha = a0 + R()*(a1-a0); g.fillStyle = cols[R()*cols.length|0]; const s = s0 + R()*(s1-s0); g.fillRect(R()*w, R()*h, s, s); }
-g.globalAlpha = 1;
+  for (let i = 0; i < n; i++){ g.globalAlpha = a0 + R()*(a1-a0); g.fillStyle = cols[R()*cols.length|0]; const s = s0 + R()*(s1-s0); g.fillRect(R()*w, R()*h, s, s); }
+  g.globalAlpha = 1;
 }
 function grime(g, w, h, n, a){ for (let i=0;i<n;i++){ const x=R()*w,y=R()*h,r=10+R()*60; const gr=g.createRadialGradient(x,y,0,x,y,r); gr.addColorStop(0,`rgba(30,20,10,${a})`); gr.addColorStop(1,'rgba(30,20,10,0)'); g.fillStyle=gr; g.fillRect(x-r,y-r,r*2,r*2);} }
+
+// Track bed: 9 m wide x 3 m long tile, three tracks of sleepers on ballast
 const PXM = 768 / 9;
 const bedTex = tex(768, 256, (g, w, h) => {
-g.fillStyle = '#5d554c'; g.fillRect(0, 0, w, h);
-speckle(g, w, h, 14000, ['#7b7166','#463f38','#8e8478','#36312b','#6b6359','#9a8f80'], 1, 4);
-for (const lx of [-2.4, 0, 2.4]){
-const cx = (lx + 4.5) * PXM;
-g.fillStyle = 'rgba(40,30,20,.25)'; g.fillRect(cx - .6*PXM, 0, 1.2*PXM, h);
-for (let k = 0; k < 4; k++){
-const y = k * 64 + 22, sw = 2.6*PXM, sh = 18;
-g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(cx - sw/2 + 2, y + 4, sw, sh);
-const gr = g.createLinearGradient(0, y, 0, y + sh); gr.addColorStop(0, '#7a5b40'); gr.addColorStop(1, '#4a3424');
-g.fillStyle = gr; g.fillRect(cx - sw/2, y, sw, sh);
-g.strokeStyle = 'rgba(30,18,10,.5)'; g.lineWidth = 1;
-for (let j = 0; j < 4; j++){ g.beginPath(); g.moveTo(cx - sw/2, y + 3 + j*4 + R()*2); g.bezierCurveTo(cx - sw/6, y + 2 + j*4 + R()*3, cx + sw/6, y + 4 + j*4, cx + sw/2, y + 3 + j*4 + R()*2); g.stroke(); }
-for (const s of [-.72, .72]){ g.fillStyle = '#2b2622'; g.fillRect(cx + s*PXM - 9, y - 2, 18, sh + 4); g.fillStyle = '#4b443e'; g.fillRect(cx + s*PXM - 6, y + 2, 4, 4); g.fillRect(cx + s*PXM + 2, y + sh - 6, 4, 4); }
-}
-}
+  g.fillStyle = '#5d554c'; g.fillRect(0, 0, w, h);
+  speckle(g, w, h, 14000, ['#7b7166','#463f38','#8e8478','#36312b','#6b6359','#9a8f80'], 1, 4);
+  for (const lx of [-2.4, 0, 2.4]){
+    const cx = (lx + 4.5) * PXM;
+    g.fillStyle = 'rgba(40,30,20,.25)'; g.fillRect(cx - .6*PXM, 0, 1.2*PXM, h);
+    for (let k = 0; k < 4; k++){
+      const y = k * 64 + 22, sw = 2.6*PXM, sh = 18;
+      g.fillStyle = 'rgba(0,0,0,.45)'; g.fillRect(cx - sw/2 + 2, y + 4, sw, sh);
+      const gr = g.createLinearGradient(0, y, 0, y + sh); gr.addColorStop(0, '#7a5b40'); gr.addColorStop(1, '#4a3424');
+      g.fillStyle = gr; g.fillRect(cx - sw/2, y, sw, sh);
+      g.strokeStyle = 'rgba(30,18,10,.5)'; g.lineWidth = 1;
+      for (let j = 0; j < 4; j++){ g.beginPath(); g.moveTo(cx - sw/2, y + 3 + j*4 + R()*2); g.bezierCurveTo(cx - sw/6, y + 2 + j*4 + R()*3, cx + sw/6, y + 4 + j*4, cx + sw/2, y + 3 + j*4 + R()*2); g.stroke(); }
+      for (const s of [-.72, .72]){ g.fillStyle = '#2b2622'; g.fillRect(cx + s*PXM - 9, y - 2, 18, sh + 4); g.fillStyle = '#4b443e'; g.fillRect(cx + s*PXM - 6, y + 2, 4, 4); g.fillRect(cx + s*PXM + 2, y + sh - 6, 4, 4); }
+    }
+  }
 }, 1, 80);
 const groundTex = tex(512, 512, (g, w, h) => {
-g.fillStyle = '#6f6458'; g.fillRect(0, 0, w, h);
-speckle(g, w, h, 9000, ['#857a6c','#5b5247','#7a6e60','#4d463d'], 1, 3);
-grime(g, w, h, 30, .18);
+  g.fillStyle = '#6f6458'; g.fillRect(0, 0, w, h);
+  speckle(g, w, h, 9000, ['#857a6c','#5b5247','#7a6e60','#4d463d'], 1, 3);
+  grime(g, w, h, 30, .18);
 }, 10, 40);
 const walkTex = tex(512, 512, (g, w, h) => {
-g.fillStyle = '#a49d93'; g.fillRect(0, 0, w, h);
-speckle(g, w, h, 6000, ['#b5aea4','#8f887e','#9b948a'], 1, 3, .3, .7);
-g.strokeStyle = 'rgba(60,55,50,.6)'; g.lineWidth = 3;
-for (let y = 0; y <= h; y += 128){ g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
-g.fillStyle = '#e8c23a'; g.fillRect(w - 40, 0, 26, h);
-grime(g, w, h, 18, .15);
+  g.fillStyle = '#a49d93'; g.fillRect(0, 0, w, h);
+  speckle(g, w, h, 6000, ['#b5aea4','#8f887e','#9b948a'], 1, 3, .3, .7);
+  g.strokeStyle = 'rgba(60,55,50,.6)'; g.lineWidth = 3;
+  for (let y = 0; y <= h; y += 128){ g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+  g.fillStyle = '#e8c23a'; g.fillRect(w - 40, 0, 26, h);
+  grime(g, w, h, 18, .15);
 }, 1, 60);
+
+// Concrete wall with graffiti: 24 m x 1.8 m tile
 function wallTexture(){
-return tex(2048, 192, (g, w, h) => {
-g.fillStyle = '#a39a8f'; g.fillRect(0, 0, w, h);
-speckle(g, w, h, 20000, ['#b4ab9f','#8e857a','#978e83','#7b7368'], 1, 3, .25, .7);
-g.strokeStyle = 'rgba(50,45,40,.55)'; g.lineWidth = 3;
-for (let x = 0; x < w; x += 256){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
-const words = ['KAÇ!', 'RAY', 'HIZ', '34', 'GECE', 'BOOM', 'KOŞ', 'VAY'];
-const pal = [['#ff4f6d','#3b0d1a'],['#4fd1ff','#0c2840'],['#ffd23f','#3d2a00'],['#9b6bff','#20104a'],['#5cff8a','#0b3a1a'],['#ff8c3a','#401a00']];
-for (let i = 0; i < 4; i++){
-const x = 120 + i * 480 + R()*120, word = words[R()*words.length|0], [f, s] = pal[R()*pal.length|0];
-g.save(); g.translate(x, h*.62); g.rotate((R()-.5)*.2);
-g.font = `900 ${100 + R()*30}px Impact, 'Arial Black', sans-serif`; g.lineJoin = 'round';
-g.lineWidth = 14; g.strokeStyle = s; g.strokeText(word, 0, 0);
-g.lineWidth = 5; g.strokeStyle = '#fff'; g.strokeText(word, 0, 0);
-const gr = g.createLinearGradient(0, -90, 0, 10); gr.addColorStop(0, '#fff'); gr.addColorStop(.35, f); gr.addColorStop(1, s);
-g.fillStyle = gr; g.fillText(word, 0, 0);
-g.restore();
-}
-const gr = g.createLinearGradient(0, h*.6, 0, h); gr.addColorStop(0, 'rgba(40,30,20,0)'); gr.addColorStop(1, 'rgba(40,30,20,.45)');
-g.fillStyle = gr; g.fillRect(0, 0, w, h);
-g.fillStyle = '#7d756b'; g.fillRect(0, 0, w, 10);
-}, 10, 1);
+  return tex(2048, 192, (g, w, h) => {
+    g.fillStyle = '#a39a8f'; g.fillRect(0, 0, w, h);
+    speckle(g, w, h, 20000, ['#b4ab9f','#8e857a','#978e83','#7b7368'], 1, 3, .25, .7);
+    g.strokeStyle = 'rgba(50,45,40,.55)'; g.lineWidth = 3;
+    for (let x = 0; x < w; x += 256){ g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+    const words = ['KAÇ!', 'RAY', 'HIZ', '34', 'GECE', 'BOOM', 'KOŞ', 'VAY'];
+    const pal = [['#ff4f6d','#3b0d1a'],['#4fd1ff','#0c2840'],['#ffd23f','#3d2a00'],['#9b6bff','#20104a'],['#5cff8a','#0b3a1a'],['#ff8c3a','#401a00']];
+    for (let i = 0; i < 4; i++){
+      const x = 120 + i * 480 + R()*120, word = words[R()*words.length|0], [f, s] = pal[R()*pal.length|0];
+      g.save(); g.translate(x, h*.62); g.rotate((R()-.5)*.2);
+      g.font = `900 ${100 + R()*30}px Impact, 'Arial Black', sans-serif`; g.lineJoin = 'round';
+      g.lineWidth = 14; g.strokeStyle = s; g.strokeText(word, 0, 0);
+      g.lineWidth = 5; g.strokeStyle = '#fff'; g.strokeText(word, 0, 0);
+      const gr = g.createLinearGradient(0, -90, 0, 10); gr.addColorStop(0, '#fff'); gr.addColorStop(.35, f); gr.addColorStop(1, s);
+      g.fillStyle = gr; g.fillText(word, 0, 0);
+      g.restore();
+    }
+    const gr = g.createLinearGradient(0, h*.6, 0, h); gr.addColorStop(0, 'rgba(40,30,20,0)'); gr.addColorStop(1, 'rgba(40,30,20,.45)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#7d756b'; g.fillRect(0, 0, w, 10);
+  }, 10, 1);
 }
 const wallTexL = wallTexture(), wallTexR = wallTexture();
+
+// Building facades: 6 m x 6 m tile with 2x2 windows
 function facade(base, brick){
-return tex(512, 512, (g, w, h) => {
-g.fillStyle = base; g.fillRect(0, 0, w, h);
-if (brick){
-for (let y = 0; y < h; y += 12) for (let x = (y/12)%2 ? -16 : 0; x < w; x += 32){
-g.fillStyle = `hsl(${12 + R()*8},${38 + R()*12}%,${30 + R()*10}%)`; g.fillRect(x + 1, y + 1, 30, 10);
-}
-} else speckle(g, w, h, 5000, ['rgba(255,255,255,.08)','rgba(0,0,0,.08)'], 1, 3);
-for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++){
-const x = 54 + c*256, y = 60 + r*256, ww = 148, wh = 170;
-g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x - 10, y - 10, ww + 20, wh + 26);
-g.fillStyle = '#e9e2d6'; g.fillRect(x - 8, y - 8, ww + 16, wh + 16);
-const lit = R() < .25;
-const gr = g.createLinearGradient(x, y, x + ww*.6, y + wh);
-if (lit){ gr.addColorStop(0, '#ffe6a8'); gr.addColorStop(1, '#d99a4a'); }
-else { gr.addColorStop(0, '#a8c6e8'); gr.addColorStop(.45, '#5d7fa8'); gr.addColorStop(1, '#2b3f5c'); }
-g.fillStyle = gr; g.fillRect(x, y, ww, wh);
-if (R() < .4){ g.fillStyle = ['#c95a4a','#e8d7b0','#6d8b5a'][R()*3|0]; g.fillRect(x, y, ww, wh*(.2 + R()*.5)); }
-g.fillStyle = '#e9e2d6'; g.fillRect(x + ww/2 - 4, y, 8, wh); g.fillRect(x, y + wh*.38, ww, 7);
-g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(x, y + wh*.7); g.lineTo(x + ww*.4, y); g.lineTo(x + ww*.55, y); g.lineTo(x, y + wh*.95); g.fill();
-g.fillStyle = '#cfc6b8'; g.fillRect(x - 14, y + wh + 6, ww + 28, 12);
-if (R() < .3){ g.fillStyle = '#3a3a3a'; g.fillRect(x + 10, y + wh + 18, ww - 20, 4); }
-}
-grime(g, w, h, 12, .12);
-});
+  return tex(512, 512, (g, w, h) => {
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    if (brick){
+      for (let y = 0; y < h; y += 12) for (let x = (y/12)%2 ? -16 : 0; x < w; x += 32){
+        g.fillStyle = `hsl(${12 + R()*8},${38 + R()*12}%,${30 + R()*10}%)`; g.fillRect(x + 1, y + 1, 30, 10);
+      }
+    } else speckle(g, w, h, 5000, ['rgba(255,255,255,.08)','rgba(0,0,0,.08)'], 1, 3);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++){
+      const x = 54 + c*256, y = 60 + r*256, ww = 148, wh = 170;
+      g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(x - 10, y - 10, ww + 20, wh + 26);
+      g.fillStyle = '#e9e2d6'; g.fillRect(x - 8, y - 8, ww + 16, wh + 16);
+      const lit = R() < .25;
+      const gr = g.createLinearGradient(x, y, x + ww*.6, y + wh);
+      if (lit){ gr.addColorStop(0, '#ffe6a8'); gr.addColorStop(1, '#d99a4a'); }
+      else { gr.addColorStop(0, '#a8c6e8'); gr.addColorStop(.45, '#5d7fa8'); gr.addColorStop(1, '#2b3f5c'); }
+      g.fillStyle = gr; g.fillRect(x, y, ww, wh);
+      if (R() < .4){ g.fillStyle = ['#c95a4a','#e8d7b0','#6d8b5a'][R()*3|0]; g.fillRect(x, y, ww, wh*(.2 + R()*.5)); }
+      g.fillStyle = '#e9e2d6'; g.fillRect(x + ww/2 - 4, y, 8, wh); g.fillRect(x, y + wh*.38, ww, 7);
+      g.fillStyle = 'rgba(255,255,255,.18)'; g.beginPath(); g.moveTo(x, y + wh*.7); g.lineTo(x + ww*.4, y); g.lineTo(x + ww*.55, y); g.lineTo(x, y + wh*.95); g.fill();
+      g.fillStyle = '#cfc6b8'; g.fillRect(x - 14, y + wh + 6, ww + 28, 12);
+      if (R() < .3){ g.fillStyle = '#3a3a3a'; g.fillRect(x + 10, y + wh + 18, ww - 20, 4); }
+    }
+    grime(g, w, h, 12, .12);
+  });
 }
 const FACADES = [facade('#9a4a32', true), facade('#d9c7a8'), facade('#8f969b'), facade('#c98f62'), facade('#6f8f8a')];
 const roofMat = new THREE.MeshStandardMaterial({ color: 0x4a4440, roughness: .95 });
 const FACADE_MATS = FACADES.map(t => new THREE.MeshStandardMaterial({ map: t, roughness: .85, metalness: 0, envMapIntensity: .6 }));
+
+// Train liveries
 const SCHEMES = [
-{ body: '#d9dde0', band: '#c8102e', name: 'M3' },
-{ body: '#2f6f8f', band: '#ffd23f', name: 'B7' },
-{ body: '#e57c23', band: '#1d2a3a', name: 'T2' },
-{ body: '#4a7c3a', band: '#f2efe6', name: 'H5' },
+  { body: '#d9dde0', band: '#c8102e', name: 'M3' },
+  { body: '#2f6f8f', band: '#ffd23f', name: 'B7' },
+  { body: '#e57c23', band: '#1d2a3a', name: 'T2' },
+  { body: '#4a7c3a', band: '#f2efe6', name: 'H5' },
 ];
 function trainSideTex(s){
-return tex(1024, 256, (g, w, h) => {
-g.fillStyle = s.body; g.fillRect(0, 0, w, h);
-const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,.18)'); gr.addColorStop(.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.25)');
-g.fillStyle = gr; g.fillRect(0, 0, w, h);
-g.fillStyle = '#2a2a2e'; g.fillRect(0, h*.86, w, h*.14);
-g.fillStyle = s.band; g.fillRect(0, h*.66, w, h*.07);
-const doors = [w*.2, w*.72];
-for (let x = 24; x < w - 60; x += 118){
-if (doors.some(d => Math.abs(x + 45 - d) < 110)) continue;
-g.fillStyle = '#1a1f26'; g.beginPath(); g.roundRect(x, h*.2, 92, h*.38, 10); g.fill();
-const rg = g.createLinearGradient(x, h*.2, x + 92, h*.58); rg.addColorStop(0, 'rgba(200,225,255,.45)'); rg.addColorStop(.4, 'rgba(120,150,190,.15)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
-g.fillStyle = rg; g.beginPath(); g.roundRect(x, h*.2, 92, h*.38, 10); g.fill();
-}
-for (const d of doors){
-g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(d - 56, h*.1, 112, h*.76);
-g.fillStyle = s.body; g.fillRect(d - 52, h*.12, 50, h*.72); g.fillRect(d + 2, h*.12, 50, h*.72);
-g.fillStyle = '#1a1f26'; g.fillRect(d - 44, h*.2, 34, h*.32); g.fillRect(d + 10, h*.2, 34, h*.32);
-g.fillStyle = s.band; g.fillRect(d - 52, h*.66, 104, h*.07);
-}
-g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 22px system-ui, sans-serif'; g.fillText(`${s.name} · ${1000 + (R()*8999|0)}`, w*.4, h*.82);
-grime(g, w, h*1.6, 30, .2);
-});
+  return tex(1024, 256, (g, w, h) => {
+    g.fillStyle = s.body; g.fillRect(0, 0, w, h);
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(255,255,255,.18)'); gr.addColorStop(.5, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.25)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#2a2a2e'; g.fillRect(0, h*.86, w, h*.14);
+    g.fillStyle = s.band; g.fillRect(0, h*.66, w, h*.07);
+    const doors = [w*.2, w*.72];
+    for (let x = 24; x < w - 60; x += 118){
+      if (doors.some(d => Math.abs(x + 45 - d) < 110)) continue;
+      g.fillStyle = '#1a1f26'; g.beginPath(); g.roundRect(x, h*.2, 92, h*.38, 10); g.fill();
+      const rg = g.createLinearGradient(x, h*.2, x + 92, h*.58); rg.addColorStop(0, 'rgba(200,225,255,.45)'); rg.addColorStop(.4, 'rgba(120,150,190,.15)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      g.fillStyle = rg; g.beginPath(); g.roundRect(x, h*.2, 92, h*.38, 10); g.fill();
+    }
+    for (const d of doors){
+      g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(d - 56, h*.1, 112, h*.76);
+      g.fillStyle = s.body; g.fillRect(d - 52, h*.12, 50, h*.72); g.fillRect(d + 2, h*.12, 50, h*.72);
+      g.fillStyle = '#1a1f26'; g.fillRect(d - 44, h*.2, 34, h*.32); g.fillRect(d + 10, h*.2, 34, h*.32);
+      g.fillStyle = s.band; g.fillRect(d - 52, h*.66, 104, h*.07);
+    }
+    g.fillStyle = 'rgba(255,255,255,.85)'; g.font = '700 22px system-ui, sans-serif'; g.fillText(`${s.name} · ${1000 + (R()*8999|0)}`, w*.4, h*.82);
+    grime(g, w, h*1.6, 30, .2);
+  });
 }
 function trainFrontTex(s, lights){
-return tex(256, 320, (g, w, h) => {
-if (lights){ g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff';
-for (const x of [.2, .8]){ g.beginPath(); g.arc(w*x, h*.74, 20, 0, 7); g.fill(); }
-g.fillRect(w*.38, h*.08, w*.24, h*.05); return; }
-g.fillStyle = s.body; g.fillRect(0, 0, w, h);
-const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(0,0,0,.25)'); gr.addColorStop(.5, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(0,0,0,.25)');
-g.fillStyle = gr; g.fillRect(0, 0, w, h);
-g.fillStyle = '#11151b'; g.beginPath(); g.roundRect(w*.08, h*.16, w*.84, h*.34, 16); g.fill();
-const rg = g.createLinearGradient(0, h*.16, w*.6, h*.5); rg.addColorStop(0, 'rgba(210,230,255,.55)'); rg.addColorStop(.5, 'rgba(120,150,190,.1)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
-g.fillStyle = rg; g.beginPath(); g.roundRect(w*.08, h*.16, w*.84, h*.34, 16); g.fill();
-g.fillStyle = '#222'; g.fillRect(w*.47, h*.16, w*.06, h*.34);
-g.fillStyle = '#111'; g.fillRect(w*.36, h*.06, w*.28, h*.08);
-g.fillStyle = '#ffb000'; g.font = '700 24px system-ui'; g.textAlign = 'center'; g.fillText(s.name, w/2, h*.13);
-g.fillStyle = s.band; g.fillRect(0, h*.58, w, h*.07);
-for (const x of [.2, .8]){ g.fillStyle = '#2a2a2a'; g.beginPath(); g.arc(w*x, h*.74, 26, 0, 7); g.fill(); g.fillStyle = '#d8d0b8'; g.beginPath(); g.arc(w*x, h*.74, 19, 0, 7); g.fill(); }
-g.fillStyle = '#26262a'; g.fillRect(0, h*.86, w, h*.14);
-g.fillStyle = '#888'; g.fillRect(w*.42, h*.88, w*.16, h*.08);
-grime(g, w, h*1.5, 8, .2);
-});
+  return tex(256, 320, (g, w, h) => {
+    if (lights){ g.fillStyle = '#000'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff';
+      for (const x of [.2, .8]){ g.beginPath(); g.arc(w*x, h*.74, 20, 0, 7); g.fill(); }
+      g.fillRect(w*.38, h*.08, w*.24, h*.05); return; }
+    g.fillStyle = s.body; g.fillRect(0, 0, w, h);
+    const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, 'rgba(0,0,0,.25)'); gr.addColorStop(.5, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(0,0,0,.25)');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#11151b'; g.beginPath(); g.roundRect(w*.08, h*.16, w*.84, h*.34, 16); g.fill();
+    const rg = g.createLinearGradient(0, h*.16, w*.6, h*.5); rg.addColorStop(0, 'rgba(210,230,255,.55)'); rg.addColorStop(.5, 'rgba(120,150,190,.1)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = rg; g.beginPath(); g.roundRect(w*.08, h*.16, w*.84, h*.34, 16); g.fill();
+    g.fillStyle = '#222'; g.fillRect(w*.47, h*.16, w*.06, h*.34);
+    g.fillStyle = '#111'; g.fillRect(w*.36, h*.06, w*.28, h*.08);
+    g.fillStyle = '#ffb000'; g.font = '700 24px system-ui'; g.textAlign = 'center'; g.fillText(s.name, w/2, h*.13);
+    g.fillStyle = s.band; g.fillRect(0, h*.58, w, h*.07);
+    for (const x of [.2, .8]){ g.fillStyle = '#2a2a2a'; g.beginPath(); g.arc(w*x, h*.74, 26, 0, 7); g.fill(); g.fillStyle = '#d8d0b8'; g.beginPath(); g.arc(w*x, h*.74, 19, 0, 7); g.fill(); }
+    g.fillStyle = '#26262a'; g.fillRect(0, h*.86, w, h*.14);
+    g.fillStyle = '#888'; g.fillRect(w*.42, h*.88, w*.16, h*.08);
+    grime(g, w, h*1.5, 8, .2);
+  });
 }
 const roofTrainTex = tex(256, 512, (g, w, h) => {
-g.fillStyle = '#8a8d90'; g.fillRect(0, 0, w, h);
-speckle(g, w, h, 3000, ['#9a9da0','#6f7275'], 1, 3, .3, .6);
-for (let y = 40; y < h; y += 150){ g.fillStyle = '#5c5f62'; g.fillRect(w*.3, y, w*.4, 60); g.fillStyle = '#44474a'; for (let i=0;i<5;i++) g.fillRect(w*.32, y + 6 + i*11, w*.36, 4); }
-grime(g, w, h, 20, .25);
+  g.fillStyle = '#8a8d90'; g.fillRect(0, 0, w, h);
+  speckle(g, w, h, 3000, ['#9a9da0','#6f7275'], 1, 3, .3, .6);
+  for (let y = 40; y < h; y += 150){ g.fillStyle = '#5c5f62'; g.fillRect(w*.3, y, w*.4, 60); g.fillStyle = '#44474a'; for (let i=0;i<5;i++) g.fillRect(w*.32, y + 6 + i*11, w*.36, 4); }
+  grime(g, w, h, 20, .25);
 });
 const TRAIN_MATS = SCHEMES.map(s => {
-const side = new THREE.MeshStandardMaterial({ map: trainSideTex(s), roughness: .32, metalness: .35 });
-const front = new THREE.MeshStandardMaterial({ map: trainFrontTex(s), roughness: .32, metalness: .35 });
-const frontLit = new THREE.MeshStandardMaterial({ map: front.map, roughness: .32, metalness: .35, emissive: 0xfff1c8, emissiveMap: trainFrontTex(s, true), emissiveIntensity: 2.2 });
-const roof = new THREE.MeshStandardMaterial({ map: roofTrainTex, roughness: .7, metalness: .3 });
-return { side, front, frontLit, roof };
+  const side = new THREE.MeshStandardMaterial({ map: trainSideTex(s), roughness: .32, metalness: .35 });
+  const front = new THREE.MeshStandardMaterial({ map: trainFrontTex(s), roughness: .32, metalness: .35 });
+  const frontLit = new THREE.MeshStandardMaterial({ map: front.map, roughness: .32, metalness: .35, emissive: 0xfff1c8, emissiveMap: trainFrontTex(s, true), emissiveIntensity: 2.2 });
+  const roof = new THREE.MeshStandardMaterial({ map: roofTrainTex, roughness: .7, metalness: .3 });
+  return { side, front, frontLit, roof };
 });
 const darkMetal = new THREE.MeshStandardMaterial({ color: 0x232326, roughness: .6, metalness: .7 });
 const steel = new THREE.MeshStandardMaterial({ color: 0xb8bcc2, roughness: .28, metalness: 1 });
 const glowTex = tex(128, 128, (g, w, h) => { const gr = g.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(255,248,220,1)'); gr.addColorStop(.25,'rgba(255,230,170,.55)'); gr.addColorStop(1,'rgba(255,220,150,0)'); g.fillStyle = gr; g.fillRect(0,0,w,h); });
 const glowMat = new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false });
+
+// ---------- Static track ----------
 const TRACK_LEN = 260, TRACK_Z = -100;
 function plane(w, l, mat, y, x = 0){
-const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l), mat);
-m.rotation.x = -Math.PI/2; m.position.set(x, y, TRACK_Z); m.receiveShadow = true; scene.add(m); return m;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, l), mat);
+  m.rotation.x = -Math.PI/2; m.position.set(x, y, TRACK_Z); m.receiveShadow = true; scene.add(m); return m;
 }
 plane(80, TRACK_LEN, new THREE.MeshStandardMaterial({ map: groundTex, roughness: 1 }), -0.03);
 plane(9, TRACK_LEN, new THREE.MeshStandardMaterial({ map: bedTex, roughness: .95 }), 0.0);
@@ -463,64 +494,72 @@ const walkMatR = new THREE.MeshStandardMaterial({ map: walkTexR, roughness: .9 }
 const wl = plane(1.6, TRACK_LEN, walkMatL, 0.125, -5.3); wl.rotation.z = Math.PI;
 plane(1.6, TRACK_LEN, walkMatR, 0.125, 5.3);
 for (const s of [-1, 1]){ const kerb = new THREE.Mesh(new THREE.BoxGeometry(1.6, .12, TRACK_LEN), new THREE.MeshStandardMaterial({ color: 0x8d867c, roughness: .9 })); kerb.position.set(s*5.3, .06, TRACK_Z); kerb.receiveShadow = true; scene.add(kerb); }
+// rails
 const railGeo = new THREE.BoxGeometry(.075, .15, TRACK_LEN), railBase = new THREE.BoxGeometry(.16, .04, TRACK_LEN);
 for (const lx of [-2.4, 0, 2.4]) for (const s of [-.72, .72]){
-const r = new THREE.Mesh(railGeo, steel); r.position.set(lx + s, .085, TRACK_Z); r.castShadow = true; r.receiveShadow = true; scene.add(r);
-const b = new THREE.Mesh(railBase, darkMetal); b.position.set(lx + s, .02, TRACK_Z); scene.add(b);
+  const r = new THREE.Mesh(railGeo, steel); r.position.set(lx + s, .085, TRACK_Z); r.castShadow = true; r.receiveShadow = true; scene.add(r);
+  const b = new THREE.Mesh(railBase, darkMetal); b.position.set(lx + s, .02, TRACK_Z); scene.add(b);
 }
+// walls
 const wallGeo = new THREE.BoxGeometry(.35, 1.8, TRACK_LEN);
 for (const [s, t] of [[-1, wallTexL], [1, wallTexR]]){
-const m = new THREE.MeshStandardMaterial({ map: t, roughness: .9 });
-const cap = new THREE.MeshStandardMaterial({ color: 0x8a8278, roughness: .9 });
-const w = new THREE.Mesh(wallGeo, [m, m, cap, cap, cap, cap]); w.position.set(s*6.25, .9, TRACK_Z); w.castShadow = true; w.receiveShadow = true; scene.add(w);
+  const m = new THREE.MeshStandardMaterial({ map: t, roughness: .9 });
+  const cap = new THREE.MeshStandardMaterial({ color: 0x8a8278, roughness: .9 });
+  const w = new THREE.Mesh(wallGeo, [m, m, cap, cap, cap, cap]); w.position.set(s*6.25, .9, TRACK_Z); w.castShadow = true; w.receiveShadow = true; scene.add(w);
 }
+
+// ---------- Recycled scenery ----------
 const SCEN_FRONT = -200, SCEN_BACK = 30;
 const buildings = [], lamps = [];
 let bFront = [SCEN_BACK, SCEN_BACK];
 function makeBuilding(side){
-const len = 10 + R()*14, h = 9 + R()*22, d = 10;
-const geo = new THREE.BoxGeometry(d, h, len);
-const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len/6, uv.getY(i) * h/6);
-const fm = FACADE_MATS[R()*FACADE_MATS.length|0];
-const m = new THREE.Mesh(geo, [fm, fm, roofMat, roofMat, fm, fm]);
-m.receiveShadow = true;
-const x = side * (6.8 + 2 + d/2 + R()*1.5);
-m.userData = { side, len };
-m.position.set(x, h/2, 0);
-scene.add(m); buildings.push(m);
-placeBuilding(m);
+  const len = 10 + R()*14, h = 9 + R()*22, d = 10;
+  const geo = new THREE.BoxGeometry(d, h, len);
+  const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * len/6, uv.getY(i) * h/6);
+  const fm = FACADE_MATS[R()*FACADE_MATS.length|0];
+  const m = new THREE.Mesh(geo, [fm, fm, roofMat, roofMat, fm, fm]);
+  m.receiveShadow = true;
+  const x = side * (6.8 + 2 + d/2 + R()*1.5);
+  m.userData = { side, len };
+  m.position.set(x, h/2, 0);
+  scene.add(m); buildings.push(m);
+  placeBuilding(m);
 }
 function placeBuilding(m){
-const s = m.userData.side > 0 ? 1 : 0;
-const gap = .5 + R()*2.5;
-m.position.z = bFront[s] - gap - m.userData.len/2;
-bFront[s] = m.position.z - m.userData.len/2;
+  const s = m.userData.side > 0 ? 1 : 0;
+  const gap = .5 + R()*2.5;
+  m.position.z = bFront[s] - gap - m.userData.len/2;
+  bFront[s] = m.position.z - m.userData.len/2;
 }
 for (const side of [-1, 1]) while (bFront[side > 0 ? 1 : 0] > SCEN_FRONT) makeBuilding(side);
+
 const poleMat = new THREE.MeshStandardMaterial({ color: 0x3b4046, roughness: .5, metalness: .8 });
 const lampMat = new THREE.MeshStandardMaterial({ color: 0xfff3d0, emissive: 0xffe2a0, emissiveIntensity: 1.2 });
 function makeLamp(side, z){
-const g = new THREE.Group();
-const pole = new THREE.Mesh(new THREE.CylinderGeometry(.07, .1, 6.5, 10), poleMat); pole.position.y = 3.25; pole.castShadow = true; g.add(pole);
-const arm = new THREE.Mesh(new THREE.BoxGeometry(1.4, .08, .08), poleMat); arm.position.set(-side*.65, 6.4, 0); g.add(arm);
-const head = new THREE.Mesh(new THREE.BoxGeometry(.5, .12, .22), poleMat); head.position.set(-side*1.3, 6.36, 0); g.add(head);
-const bulb = new THREE.Mesh(new THREE.BoxGeometry(.4, .03, .16), lampMat); bulb.position.set(-side*1.3, 6.29, 0); g.add(bulb);
-g.position.set(side*6.25, 1.8, z);
-scene.add(g); lamps.push(g);
+  const g = new THREE.Group();
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.07, .1, 6.5, 10), poleMat); pole.position.y = 3.25; pole.castShadow = true; g.add(pole);
+  const arm = new THREE.Mesh(new THREE.BoxGeometry(1.4, .08, .08), poleMat); arm.position.set(-side*.65, 6.4, 0); g.add(arm);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(.5, .12, .22), poleMat); head.position.set(-side*1.3, 6.36, 0); g.add(head);
+  const bulb = new THREE.Mesh(new THREE.BoxGeometry(.4, .03, .16), lampMat); bulb.position.set(-side*1.3, 6.29, 0); g.add(bulb);
+  g.position.set(side*6.25, 1.8, z);
+  scene.add(g); lamps.push(g);
 }
 for (let z = SCEN_BACK; z > SCEN_FRONT; z -= 22){ makeLamp(-1, z); makeLamp(1, z - 11); }
+// overhead signal gantries
 const gantries = [];
 function makeGantry(z){
-const g = new THREE.Group();
-for (const s of [-1, 1]){ const p = new THREE.Mesh(new THREE.BoxGeometry(.25, 7, .25), poleMat); p.position.set(s*6.25, 3.5 + 1.8, 0); p.castShadow = true; g.add(p); }
-const beam = new THREE.Mesh(new THREE.BoxGeometry(12.8, .35, .35), poleMat); beam.position.set(0, 8.6, 0); beam.castShadow = true; g.add(beam);
-for (const lx of [-2.4, 0, 2.4]){
-const box = new THREE.Mesh(new THREE.BoxGeometry(.4, .9, .3), darkMetal); box.position.set(lx, 7.95, 0); g.add(box);
-const l = new THREE.Mesh(new THREE.CircleGeometry(.11, 12), new THREE.MeshBasicMaterial({ color: R() < .5 ? 0x40ff70 : 0xff3a2a })); l.position.set(lx, 8.15, .16); g.add(l);
-}
-g.position.z = z; scene.add(g); gantries.push(g);
+  const g = new THREE.Group();
+  for (const s of [-1, 1]){ const p = new THREE.Mesh(new THREE.BoxGeometry(.25, 7, .25), poleMat); p.position.set(s*6.25, 3.5 + 1.8, 0); p.castShadow = true; g.add(p); }
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(12.8, .35, .35), poleMat); beam.position.set(0, 8.6, 0); beam.castShadow = true; g.add(beam);
+  for (const lx of [-2.4, 0, 2.4]){
+    const box = new THREE.Mesh(new THREE.BoxGeometry(.4, .9, .3), darkMetal); box.position.set(lx, 7.95, 0); g.add(box);
+    const l = new THREE.Mesh(new THREE.CircleGeometry(.11, 12), new THREE.MeshBasicMaterial({ color: R() < .5 ? 0x40ff70 : 0xff3a2a })); l.position.set(lx, 8.15, .16); g.add(l);
+  }
+  g.position.z = z; scene.add(g); gantries.push(g);
 }
 makeGantry(-60); makeGantry(-160);
+
+// ---------- Obstacle templates ----------
 const CAR = 12, CAR_GAP = .6;
 const carBodyGeo = new THREE.BoxGeometry(2.25, 3.0, CAR);
 carBodyGeo.translate(0, 1.95, -CAR/2);
@@ -528,26 +567,26 @@ const roofGeo = new THREE.CylinderGeometry(1.12, 1.12, CAR - .3, 20, 1); roofGeo
 const bogieGeo = new THREE.BoxGeometry(1.9, .45, 2.6);
 const wheelGeo = new THREE.CylinderGeometry(.38, .38, .14, 18); wheelGeo.rotateZ(Math.PI/2);
 function makeCar(si, lit, first){
-const M = TRAIN_MATS[si];
-const g = new THREE.Group();
-const front = first ? (lit ? M.frontLit : M.front) : M.roof;
-const body = new THREE.Mesh(carBodyGeo, [M.side, M.side, M.roof, darkMetal, front, M.front]);
-body.castShadow = true; body.receiveShadow = true; g.add(body);
-const roof = new THREE.Mesh(roofGeo, M.roof); roof.castShadow = true; g.add(roof);
-for (const bz of [-1.9, -CAR + 1.9]){
-const b = new THREE.Mesh(bogieGeo, darkMetal); b.position.set(0, .45, bz); g.add(b);
-for (const wz of [-.7, .7]) for (const wx of [-.78, .78]){ const w = new THREE.Mesh(wheelGeo, steel); w.position.set(wx, .38, bz + wz); g.add(w); }
-}
-if (first){
-const bumper = new THREE.Mesh(new THREE.BoxGeometry(2.0, .3, .25), darkMetal); bumper.position.set(0, .65, .08); g.add(bumper);
-if (lit) for (const x of [-.68, .68]){ const s = new THREE.Sprite(glowMat); s.scale.set(2.4, 2.4, 1); s.position.set(x, 1.0, .25); g.add(s); }
-}
-return g;
+  const M = TRAIN_MATS[si];
+  const g = new THREE.Group();
+  const front = first ? (lit ? M.frontLit : M.front) : M.roof;
+  const body = new THREE.Mesh(carBodyGeo, [M.side, M.side, M.roof, darkMetal, front, M.front]);
+  body.castShadow = true; body.receiveShadow = true; g.add(body);
+  const roof = new THREE.Mesh(roofGeo, M.roof); roof.castShadow = true; g.add(roof);
+  for (const bz of [-1.9, -CAR + 1.9]){
+    const b = new THREE.Mesh(bogieGeo, darkMetal); b.position.set(0, .45, bz); g.add(b);
+    for (const wz of [-.7, .7]) for (const wx of [-.78, .78]){ const w = new THREE.Mesh(wheelGeo, steel); w.position.set(wx, .38, bz + wz); g.add(w); }
+  }
+  if (first){
+    const bumper = new THREE.Mesh(new THREE.BoxGeometry(2.0, .3, .25), darkMetal); bumper.position.set(0, .65, .08); g.add(bumper);
+    if (lit) for (const x of [-.68, .68]){ const s = new THREE.Sprite(glowMat); s.scale.set(2.4, 2.4, 1); s.position.set(x, 1.0, .25); g.add(s); }
+  }
+  return g;
 }
 function makeTrain(si, cars, lit){
-const g = new THREE.Group();
-for (let i = 0; i < cars; i++){ const c = makeCar(si, lit, i === 0); c.position.z = -i * (CAR + CAR_GAP); g.add(c); }
-return g;
+  const g = new THREE.Group();
+  for (let i = 0; i < cars; i++){ const c = makeCar(si, lit, i === 0); c.position.z = -i * (CAR + CAR_GAP); g.add(c); }
+  return g;
 }
 const stripeTex = (a, b) => tex(256, 64, (g, w, h) => { g.fillStyle = a; g.fillRect(0, 0, w, h); g.fillStyle = b; for (let x = -64; x < w + 64; x += 64){ g.beginPath(); g.moveTo(x, h); g.lineTo(x + 32, h); g.lineTo(x + 64, 0); g.lineTo(x + 32, 0); g.fill(); } speckle(g, w, h, 600, ['rgba(0,0,0,.2)'], 1, 3); });
 const redWhite = new THREE.MeshStandardMaterial({ map: stripeTex('#f2f0ea', '#cf2a2a'), roughness: .5 });
@@ -555,59 +594,61 @@ const yellowBlack = new THREE.MeshStandardMaterial({ map: stripeTex('#f4c21a', '
 const warnMat = new THREE.MeshStandardMaterial({ color: 0xff3a2a, emissive: 0xff2a10, emissiveIntensity: 2 });
 const postMat = new THREE.MeshStandardMaterial({ color: 0xd8dade, roughness: .4, metalness: .6 });
 function makeLow(){
-const g = new THREE.Group();
-for (const s of [-1, 1]){
-const p = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .95, 10), postMat); p.position.set(s*1.0, .48, 0); p.castShadow = true; g.add(p);
-const f = new THREE.Mesh(new THREE.BoxGeometry(.12, .06, .6), darkMetal); f.position.set(s*1.0, .03, 0); g.add(f);
-}
-const b = new THREE.Mesh(new THREE.BoxGeometry(2.15, .5, .1), redWhite); b.position.set(0, .72, 0); b.castShadow = true; g.add(b);
-return g;
+  const g = new THREE.Group();
+  for (const s of [-1, 1]){
+    const p = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, .95, 10), postMat); p.position.set(s*1.0, .48, 0); p.castShadow = true; g.add(p);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(.12, .06, .6), darkMetal); f.position.set(s*1.0, .03, 0); g.add(f);
+  }
+  const b = new THREE.Mesh(new THREE.BoxGeometry(2.15, .5, .1), redWhite); b.position.set(0, .72, 0); b.castShadow = true; g.add(b);
+  return g;
 }
 function makeHigh(){
-const g = new THREE.Group();
-for (const s of [-1, 1]){
-const p = new THREE.Mesh(new THREE.BoxGeometry(.14, 2.6, .14), postMat); p.position.set(s*1.05, 1.3, 0); p.castShadow = true; g.add(p);
-const f = new THREE.Mesh(new THREE.BoxGeometry(.4, .08, .5), darkMetal); f.position.set(s*1.05, .04, 0); g.add(f);
-}
-const b = new THREE.Mesh(new THREE.BoxGeometry(2.25, .85, .12), yellowBlack); b.position.set(0, 1.9, 0); b.castShadow = true; g.add(b);
-for (const s of [-1, 1]){ const l = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), warnMat); l.position.set(s*.8, 2.42, 0); g.add(l); }
-return g;
+  const g = new THREE.Group();
+  for (const s of [-1, 1]){
+    const p = new THREE.Mesh(new THREE.BoxGeometry(.14, 2.6, .14), postMat); p.position.set(s*1.05, 1.3, 0); p.castShadow = true; g.add(p);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(.4, .08, .5), darkMetal); f.position.set(s*1.05, .04, 0); g.add(f);
+  }
+  const b = new THREE.Mesh(new THREE.BoxGeometry(2.25, .85, .12), yellowBlack); b.position.set(0, 1.9, 0); b.castShadow = true; g.add(b);
+  for (const s of [-1, 1]){ const l = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), warnMat); l.position.set(s*.8, 2.42, 0); g.add(l); }
+  return g;
 }
 const coinGeo = new THREE.CylinderGeometry(.32, .32, .07, 28); coinGeo.rotateX(Math.PI/2);
 const coinMat = new THREE.MeshStandardMaterial({ color: 0xffc23a, metalness: 1, roughness: .22, emissive: 0x6a3a00, emissiveIntensity: .5 });
 const coinRimGeo = new THREE.TorusGeometry(.32, .035, 8, 28);
 function makeCoin(){ const g = new THREE.Group(); const c = new THREE.Mesh(coinGeo, coinMat); c.castShadow = true; g.add(c); g.add(new THREE.Mesh(coinRimGeo, coinMat)); return g; }
+
+// ---------- Costumes ----------
 const COSTUMES = [
-{ id: 'sokak', name: 'Sokak Koşucusu', price: 0, acc: 'cap', accName: 'Ters şapka', c: { top: '#e8652b', pants: '#2f4a7a', shoes: '#f2f2f2', cap: '#1fa59a', bag: '#5b3a9a', skin: '#c68a64', hair: '#2b1a12' } },
-{ id: 'kaykay', name: 'Kaykaycı', price: 150, acc: 'beanie', accName: 'Bere', c: { top: '#f2c230', pants: '#3b3b40', shoes: '#c8102e', cap: '#c8102e', bag: '#222', skin: '#e0ac85', hair: '#6b3a1e' } },
-{ id: 'dj', name: 'Gece DJ\'i', price: 400, acc: 'phones', accName: 'Kulaklık', c: { top: '#1c1c22', pants: '#24242a', shoes: '#39ff88', cap: '#39ff88', bag: '#39ff88', skin: '#8d5a3b', hair: '#111' }, glow: '#39ff88' },
-{ id: 'ninja', name: 'Gölge Ninja', price: 800, acc: 'ninja', accName: 'Bandana + maske', c: { top: '#1e2230', pants: '#1e2230', shoes: '#111', cap: '#d0202a', bag: '#2b3040', skin: '#d39a74', hair: '#111' } },
-{ id: 'astro', name: 'Astronot', price: 1500, acc: 'helmet', accName: 'Uzay kaskı', c: { top: '#eef0f2', pants: '#e2e5e8', shoes: '#9aa0a8', cap: '#eef0f2', bag: '#d8dce0', skin: '#c68a64', hair: '#2b1a12' } },
-{ id: 'robot', name: 'Krom Robot', price: 2500, acc: 'robot', accName: 'Robot kafa', c: { top: '#b8bec6', pants: '#8a9099', shoes: '#4a4f57', cap: '#ff3a2a', bag: '#6a7079', skin: '#b8bec6', hair: '#111' }, metal: true },
-{ id: 'kral', name: 'Altın Kral', price: 4000, acc: 'crown', accName: 'Taç + pelerin', c: { top: '#5a1f7a', pants: '#2a1238', shoes: '#c9a227', cap: '#ffc23a', bag: '#c9a227', skin: '#d6a07a', hair: '#3a2416' } },
-{ id: 'asci', name: 'Usta Aşçı', price: 300, acc: 'chef', accName: 'Aşçı şapkası', c: { top: '#f4f4f0', pants: '#2b2b2b', shoes: '#111', cap: '#ffffff', bag: '#c0392b', skin: '#e0ac85', hair: '#5a3a22' } },
-{ id: 'saha', name: 'Saha Yıldızı', price: 450, acc: 'glasses', accName: 'Spor gözlüğü', c: { top: '#1f9d55', pants: '#f2f2f2', shoes: '#f5c400', cap: '#111111', bag: '#1f9d55', skin: '#8d5a3b', hair: '#111' } },
-{ id: 'punk', name: 'Punk Rocker', price: 550, acc: 'mohawk', accName: 'Mohikan saç', c: { top: '#151515', pants: '#7a1f2b', shoes: '#151515', cap: '#ff2fa0', bag: '#3a3a3a', skin: '#f0c4a0', hair: '#151515' } },
-{ id: 'kovboy', name: 'Çöl Kovboyu', price: 650, acc: 'cowboy', accName: 'Kovboy şapkası', c: { top: '#b5652b', pants: '#3b4f7a', shoes: '#5a3418', cap: '#7a4a22', bag: '#5a3418', skin: '#d39a74', hair: '#4a2c16' } },
-{ id: 'kedi', name: 'Sokak Kedisi', price: 750, acc: 'ears', accName: 'Kedi kulakları', c: { top: '#f39c4a', pants: '#3b2a20', shoes: '#ffffff', cap: '#f39c4a', bag: '#ffffff', skin: '#e8b48c', hair: '#f39c4a' } },
-{ id: 'seytan', name: 'Şeytancık', price: 950, acc: 'horns', accName: 'Boynuzlar', c: { top: '#b3122e', pants: '#2a0a10', shoes: '#111', cap: '#2a0a10', bag: '#5a0a18', skin: '#e2876f', hair: '#1a0508' } },
-{ id: 'korsan', name: 'Liman Korsanı', price: 1100, acc: 'pirate', accName: 'Bandana + göz bandı', c: { top: '#f0e6d2', pants: '#2b2b44', shoes: '#3b2414', cap: '#c0182c', bag: '#6b4423', skin: '#c68a64', hair: '#2b1a12' } },
-{ id: 'buyucu', name: 'Yıldız Büyücüsü', price: 1300, acc: 'wizard', accName: 'Sivri şapka', c: { top: '#26307a', pants: '#1a1f4f', shoes: '#c9a227', cap: '#2f3ba0', bag: '#c9a227', skin: '#e0ac85', hair: '#cfcfcf' }, glow: '#ffd23f' },
-{ id: 'melek', name: 'Bulut Meleği', price: 2000, acc: 'halo', accName: 'Işık halesi', c: { top: '#ffffff', pants: '#e8eef8', shoes: '#ffe9a8', cap: '#ffe066', bag: '#ffffff', skin: '#f2c8a6', hair: '#f3d28a' }, glow: '#ffe066' },
-{ id: 'elmas', name: 'Elmas Prens', price: 0, gem: 40, acc: 'crown', accName: 'Taç + pelerin · elmasla', c: { top: '#0e7490', pants: '#083344', shoes: '#67e8f9', cap: '#a5f3fc', bag: '#67e8f9', skin: '#d6a07a', hair: '#111' }, glow: '#22d3ee' },
-{ id: 'noel', name: 'Noel Baba', price: 500, acc: 'beanie', accName: 'Kırmızı bere', c: { top: '#d8232a', pants: '#d8232a', shoes: '#2a1a10', cap: '#d8232a', bag: '#d8232a', skin: '#f0c4a0', hair: '#ffffff' } },
-{ id: 'kardan', name: 'Kardan Adam', price: 900, acc: 'chef', accName: 'Kar şapkası', c: { top: '#f4f8ff', pants: '#dfe9f7', shoes: '#ff8a1f', cap: '#f4f8ff', bag: '#f4f8ff', skin: '#ffffff', hair: '#2a2a2a' } },
-{ id: 'elf', name: 'Yılbaşı Cücesi', price: 1100, acc: 'cap', accName: 'Yeşil şapka', c: { top: '#1f9a4a', pants: '#c8202a', shoes: '#ffd84a', cap: '#1f9a4a', bag: '#1f9a4a', skin: '#e8b48c', hair: '#6b3f1d' } },
-{ id: 'neon', name: 'Neon Hayalet', price: 0, gem: 80, acc: 'phones', accName: 'Parlayan kulaklık · elmasla', c: { top: '#3b0764', pants: '#1e0436', shoes: '#e879f9', cap: '#e879f9', bag: '#e879f9', skin: '#c4b5fd', hair: '#1e0436' }, glow: '#e879f9' },
-{ id: 'yildiz', name: 'Hız Yıldızı', price: 600, acc: 'cap', accName: 'Yıldız şapkası', c: { top: '#ff3d81', pants: '#2a2a6a', shoes: '#ffe14a', cap: '#ff3d81', bag: '#ff3d81', skin: '#8d5a3b', hair: '#1a1a1a' } },
-{ id: 'buz', name: 'Buz Savaşçısı', price: 700, acc: 'beanie', accName: 'Kar beresi', c: { top: '#8fd3ff', pants: '#2a4b7a', shoes: '#ffffff', cap: '#8fd3ff', bag: '#8fd3ff', skin: '#f0c4a0', hair: '#d9f0ff' } },
-{ id: 'safari', name: 'Safari Kaşifi', price: 850, acc: 'cowboy', accName: 'Safari şapkası', c: { top: '#c9b26b', pants: '#6b5a2e', shoes: '#4a3a1c', cap: '#8a6d2e', bag: '#8a6d2e', skin: '#c68a64', hair: '#3a2410' } },
-{ id: 'samuray', name: 'Kızıl Samuray', price: 1200, acc: 'ninja', accName: 'Kızıl bandana', c: { top: '#a3121f', pants: '#1b1b22', shoes: '#111111', cap: '#d0202a', bag: '#d0202a', skin: '#e0ac85', hair: '#111111' } },
-{ id: 'pilot', name: 'Jet Pilotu', price: 1400, acc: 'helmet', accName: 'Pilot kaskı', c: { top: '#3d5a3a', pants: '#2f3f2d', shoes: '#1a1a1a', cap: '#8a9a6a', bag: '#8a9a6a', skin: '#d39a74', hair: '#2b1a12' } },
-{ id: 'cadi', name: 'Gece Cadısı', price: 1600, acc: 'wizard', accName: 'Cadı şapkası', c: { top: '#5a1f8a', pants: '#1f0f33', shoes: '#ff9a2e', cap: '#3b1466', bag: '#3b1466', skin: '#f0c4a0', hair: '#1a0f26' } },
-{ id: 'pop', name: 'Pop Yıldızı', price: 1800, acc: 'phones', accName: 'Pembe kulaklık', c: { top: '#ff5fd0', pants: '#7a2bd0', shoes: '#ffffff', cap: '#ff5fd0', bag: '#ff5fd0', skin: '#e8b48c', hair: '#ffd04a' } },
-{ id: 'ejder', name: 'Ejder Avcısı', price: 2200, acc: 'horns', accName: 'Ejder boynuzları', c: { top: '#1f7a4a', pants: '#143d2a', shoes: '#c9a227', cap: '#1f7a4a', bag: '#1f7a4a', skin: '#c68a64', hair: '#111111' } },
-{ id: 'galaksi', name: 'Galaksi Gezgini', price: 0, gem: 60, acc: 'halo', accName: 'Yıldız halesi · elmasla', c: { top: '#1a1a5a', pants: '#0a0a2a', shoes: '#7ad0ff', cap: '#ffe066', bag: '#ffe066', skin: '#d6a07a', hair: '#9a7aff' } },
+  { id: 'sokak', name: 'Sokak Koşucusu', price: 0, acc: 'cap', accName: 'Ters şapka', c: { top: '#e8652b', pants: '#2f4a7a', shoes: '#f2f2f2', cap: '#1fa59a', bag: '#5b3a9a', skin: '#c68a64', hair: '#2b1a12' } },
+  { id: 'kaykay', name: 'Kaykaycı', price: 150, acc: 'beanie', accName: 'Bere', c: { top: '#f2c230', pants: '#3b3b40', shoes: '#c8102e', cap: '#c8102e', bag: '#222', skin: '#e0ac85', hair: '#6b3a1e' } },
+  { id: 'dj', name: 'Gece DJ\'i', price: 400, acc: 'phones', accName: 'Kulaklık', c: { top: '#1c1c22', pants: '#24242a', shoes: '#39ff88', cap: '#39ff88', bag: '#39ff88', skin: '#8d5a3b', hair: '#111' }, glow: '#39ff88' },
+  { id: 'ninja', name: 'Gölge Ninja', price: 800, acc: 'ninja', accName: 'Bandana + maske', c: { top: '#1e2230', pants: '#1e2230', shoes: '#111', cap: '#d0202a', bag: '#2b3040', skin: '#d39a74', hair: '#111' } },
+  { id: 'astro', name: 'Astronot', price: 1500, acc: 'helmet', accName: 'Uzay kaskı', c: { top: '#eef0f2', pants: '#e2e5e8', shoes: '#9aa0a8', cap: '#eef0f2', bag: '#d8dce0', skin: '#c68a64', hair: '#2b1a12' } },
+  { id: 'robot', name: 'Krom Robot', price: 2500, acc: 'robot', accName: 'Robot kafa', c: { top: '#b8bec6', pants: '#8a9099', shoes: '#4a4f57', cap: '#ff3a2a', bag: '#6a7079', skin: '#b8bec6', hair: '#111' }, metal: true },
+  { id: 'kral', name: 'Altın Kral', price: 4000, acc: 'crown', accName: 'Taç + pelerin', c: { top: '#5a1f7a', pants: '#2a1238', shoes: '#c9a227', cap: '#ffc23a', bag: '#c9a227', skin: '#d6a07a', hair: '#3a2416' } },
+  { id: 'asci', name: 'Usta Aşçı', price: 300, acc: 'chef', accName: 'Aşçı şapkası', c: { top: '#f4f4f0', pants: '#2b2b2b', shoes: '#111', cap: '#ffffff', bag: '#c0392b', skin: '#e0ac85', hair: '#5a3a22' } },
+  { id: 'saha', name: 'Saha Yıldızı', price: 450, acc: 'glasses', accName: 'Spor gözlüğü', c: { top: '#1f9d55', pants: '#f2f2f2', shoes: '#f5c400', cap: '#111111', bag: '#1f9d55', skin: '#8d5a3b', hair: '#111' } },
+  { id: 'punk', name: 'Punk Rocker', price: 550, acc: 'mohawk', accName: 'Mohikan saç', c: { top: '#151515', pants: '#7a1f2b', shoes: '#151515', cap: '#ff2fa0', bag: '#3a3a3a', skin: '#f0c4a0', hair: '#151515' } },
+  { id: 'kovboy', name: 'Çöl Kovboyu', price: 650, acc: 'cowboy', accName: 'Kovboy şapkası', c: { top: '#b5652b', pants: '#3b4f7a', shoes: '#5a3418', cap: '#7a4a22', bag: '#5a3418', skin: '#d39a74', hair: '#4a2c16' } },
+  { id: 'kedi', name: 'Sokak Kedisi', price: 750, acc: 'ears', accName: 'Kedi kulakları', c: { top: '#f39c4a', pants: '#3b2a20', shoes: '#ffffff', cap: '#f39c4a', bag: '#ffffff', skin: '#e8b48c', hair: '#f39c4a' } },
+  { id: 'seytan', name: 'Şeytancık', price: 950, acc: 'horns', accName: 'Boynuzlar', c: { top: '#b3122e', pants: '#2a0a10', shoes: '#111', cap: '#2a0a10', bag: '#5a0a18', skin: '#e2876f', hair: '#1a0508' } },
+  { id: 'korsan', name: 'Liman Korsanı', price: 1100, acc: 'pirate', accName: 'Bandana + göz bandı', c: { top: '#f0e6d2', pants: '#2b2b44', shoes: '#3b2414', cap: '#c0182c', bag: '#6b4423', skin: '#c68a64', hair: '#2b1a12' } },
+  { id: 'buyucu', name: 'Yıldız Büyücüsü', price: 1300, acc: 'wizard', accName: 'Sivri şapka', c: { top: '#26307a', pants: '#1a1f4f', shoes: '#c9a227', cap: '#2f3ba0', bag: '#c9a227', skin: '#e0ac85', hair: '#cfcfcf' }, glow: '#ffd23f' },
+  { id: 'melek', name: 'Bulut Meleği', price: 2000, acc: 'halo', accName: 'Işık halesi', c: { top: '#ffffff', pants: '#e8eef8', shoes: '#ffe9a8', cap: '#ffe066', bag: '#ffffff', skin: '#f2c8a6', hair: '#f3d28a' }, glow: '#ffe066' },
+  { id: 'elmas', name: 'Elmas Prens', price: 0, gem: 40, acc: 'crown', accName: 'Taç + pelerin · elmasla', c: { top: '#0e7490', pants: '#083344', shoes: '#67e8f9', cap: '#a5f3fc', bag: '#67e8f9', skin: '#d6a07a', hair: '#111' }, glow: '#22d3ee' },
+  { id: 'noel', name: 'Noel Baba', price: 500, acc: 'beanie', accName: 'Kırmızı bere', c: { top: '#d8232a', pants: '#d8232a', shoes: '#2a1a10', cap: '#d8232a', bag: '#d8232a', skin: '#f0c4a0', hair: '#ffffff' } },
+  { id: 'kardan', name: 'Kardan Adam', price: 900, acc: 'chef', accName: 'Kar şapkası', c: { top: '#f4f8ff', pants: '#dfe9f7', shoes: '#ff8a1f', cap: '#f4f8ff', bag: '#f4f8ff', skin: '#ffffff', hair: '#2a2a2a' } },
+  { id: 'elf', name: 'Yılbaşı Cücesi', price: 1100, acc: 'cap', accName: 'Yeşil şapka', c: { top: '#1f9a4a', pants: '#c8202a', shoes: '#ffd84a', cap: '#1f9a4a', bag: '#1f9a4a', skin: '#e8b48c', hair: '#6b3f1d' } },
+  { id: 'neon', name: 'Neon Hayalet', price: 0, gem: 80, acc: 'phones', accName: 'Parlayan kulaklık · elmasla', c: { top: '#3b0764', pants: '#1e0436', shoes: '#e879f9', cap: '#e879f9', bag: '#e879f9', skin: '#c4b5fd', hair: '#1e0436' }, glow: '#e879f9' },
+  { id: 'yildiz', name: 'Hız Yıldızı', price: 600, acc: 'cap', accName: 'Yıldız şapkası', c: { top: '#ff3d81', pants: '#2a2a6a', shoes: '#ffe14a', cap: '#ff3d81', bag: '#ff3d81', skin: '#8d5a3b', hair: '#1a1a1a' } },
+  { id: 'buz', name: 'Buz Savaşçısı', price: 700, acc: 'beanie', accName: 'Kar beresi', c: { top: '#8fd3ff', pants: '#2a4b7a', shoes: '#ffffff', cap: '#8fd3ff', bag: '#8fd3ff', skin: '#f0c4a0', hair: '#d9f0ff' } },
+  { id: 'safari', name: 'Safari Kaşifi', price: 850, acc: 'cowboy', accName: 'Safari şapkası', c: { top: '#c9b26b', pants: '#6b5a2e', shoes: '#4a3a1c', cap: '#8a6d2e', bag: '#8a6d2e', skin: '#c68a64', hair: '#3a2410' } },
+  { id: 'samuray', name: 'Kızıl Samuray', price: 1200, acc: 'ninja', accName: 'Kızıl bandana', c: { top: '#a3121f', pants: '#1b1b22', shoes: '#111111', cap: '#d0202a', bag: '#d0202a', skin: '#e0ac85', hair: '#111111' } },
+  { id: 'pilot', name: 'Jet Pilotu', price: 1400, acc: 'helmet', accName: 'Pilot kaskı', c: { top: '#3d5a3a', pants: '#2f3f2d', shoes: '#1a1a1a', cap: '#8a9a6a', bag: '#8a9a6a', skin: '#d39a74', hair: '#2b1a12' } },
+  { id: 'cadi', name: 'Gece Cadısı', price: 1600, acc: 'wizard', accName: 'Cadı şapkası', c: { top: '#5a1f8a', pants: '#1f0f33', shoes: '#ff9a2e', cap: '#3b1466', bag: '#3b1466', skin: '#f0c4a0', hair: '#1a0f26' } },
+  { id: 'pop', name: 'Pop Yıldızı', price: 1800, acc: 'phones', accName: 'Pembe kulaklık', c: { top: '#ff5fd0', pants: '#7a2bd0', shoes: '#ffffff', cap: '#ff5fd0', bag: '#ff5fd0', skin: '#e8b48c', hair: '#ffd04a' } },
+  { id: 'ejder', name: 'Ejder Avcısı', price: 2200, acc: 'horns', accName: 'Ejder boynuzları', c: { top: '#1f7a4a', pants: '#143d2a', shoes: '#c9a227', cap: '#1f7a4a', bag: '#1f7a4a', skin: '#c68a64', hair: '#111111' } },
+  { id: 'galaksi', name: 'Galaksi Gezgini', price: 0, gem: 60, acc: 'halo', accName: 'Yıldız halesi · elmasla', c: { top: '#1a1a5a', pants: '#0a0a2a', shoes: '#7ad0ff', cap: '#ffe066', bag: '#ffe066', skin: '#d6a07a', hair: '#9a7aff' } },
 ];
 const store = { get(k, d){ try { const v = localStorage.getItem('rk2_' + k); return v == null ? d : JSON.parse(v); } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('rk2_' + k, JSON.stringify(v)); } catch(e){} } };
 let wallet = store.get('wallet', 0), owned = store.get('owned', ['sokak']), equipped = store.get('equip', 'sokak'), best = store.get('best', 0);
@@ -621,6 +662,8 @@ function syncCustom(){ const { acc, ...cols } = custom; customCost.acc = acc; cu
 if (customOk) syncCustom();
 const hasCost = id => owned.includes(id) || (id === 'ozel' && customOk);
 if (!COSTUMES.find(c => c.id === equipped) || !hasCost(equipped)) equipped = 'sokak';
+
+// ---------- Player rig ----------
 const PM = {};
 for (const k of ['top','pants','shoes','cap','bag','skin','hair','accent']) PM[k] = new THREE.MeshStandardMaterial({ roughness: .75, metalness: 0 });
 PM.eye = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .3 });
@@ -630,10 +673,10 @@ const bodyG = new THREE.Group(); bodyG.position.y = -.55; rollG.add(bodyG);
 const hips = new THREE.Group(); hips.position.y = .95; bodyG.add(hips);
 function mesh(geo, mat, x = 0, y = 0, z = 0, parent){ const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; (parent || hips).add(m); return m; }
 function limb(len, r0, r1, mat){
-const g = new THREE.Group();
-const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, len, 12), mat); m.position.y = -len/2; m.castShadow = true; g.add(m);
-const j = new THREE.Mesh(new THREE.SphereGeometry(r0, 12, 8), mat); j.castShadow = true; g.add(j);
-return g;
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, len, 12), mat); m.position.y = -len/2; m.castShadow = true; g.add(m);
+  const j = new THREE.Mesh(new THREE.SphereGeometry(r0, 12, 8), mat); j.castShadow = true; g.add(j);
+  return g;
 }
 mesh(new THREE.BoxGeometry(.36, .2, .24), PM.pants, 0, 0, 0);
 const torso = mesh(new THREE.CylinderGeometry(.24, .2, .58, 14), PM.top, 0, .32, 0); torso.scale.z = .62;
@@ -649,269 +692,288 @@ const eyes = [-.055, .055].map(x => mesh(new THREE.SphereGeometry(.022, 8, 6), P
 const nose = mesh(new THREE.SphereGeometry(.028, 8, 6), PM.skin, 0, -.02, -.16, headG);
 const ears = [-1, 1].map(s => mesh(new THREE.SphereGeometry(.04, 8, 6), PM.skin, s*.155, 0, 0, headG));
 const legs = [-1, 1].map(s => {
-const hip = limb(.44, .09, .075, PM.pants); hip.position.set(s*.11, -.05, 0); hips.add(hip);
-const knee = limb(.44, .07, .06, PM.pants); knee.position.y = -.44; hip.add(knee);
-const shoe = new THREE.Mesh(new THREE.BoxGeometry(.13, .1, .28), PM.shoes); shoe.position.set(0, -.47, -.05); shoe.castShadow = true; knee.add(shoe);
-const sole = new THREE.Mesh(new THREE.BoxGeometry(.135, .03, .29), PM.accent); sole.position.set(0, -.52, -.05); knee.add(sole);
-return { hip, knee };
+  const hip = limb(.44, .09, .075, PM.pants); hip.position.set(s*.11, -.05, 0); hips.add(hip);
+  const knee = limb(.44, .07, .06, PM.pants); knee.position.y = -.44; hip.add(knee);
+  const shoe = new THREE.Mesh(new THREE.BoxGeometry(.13, .1, .28), PM.shoes); shoe.position.set(0, -.47, -.05); shoe.castShadow = true; knee.add(shoe);
+  const sole = new THREE.Mesh(new THREE.BoxGeometry(.135, .03, .29), PM.accent); sole.position.set(0, -.52, -.05); knee.add(sole);
+  return { hip, knee };
 });
 const arms = [-1, 1].map(s => {
-const sh = limb(.3, .065, .055, PM.top); sh.position.set(s*.29, .58, 0); hips.add(sh);
-const el = limb(.28, .055, .045, PM.top); el.position.y = -.3; sh.add(el);
-const hand = new THREE.Mesh(new THREE.SphereGeometry(.055, 10, 8), PM.skin); hand.position.y = -.31; hand.castShadow = true; el.add(hand);
-return { sh, el };
+  const sh = limb(.3, .065, .055, PM.top); sh.position.set(s*.29, .58, 0); hips.add(sh);
+  const el = limb(.28, .055, .045, PM.top); el.position.y = -.3; sh.add(el);
+  const hand = new THREE.Mesh(new THREE.SphereGeometry(.055, 10, 8), PM.skin); hand.position.y = -.31; hand.castShadow = true; el.add(hand);
+  return { sh, el };
 });
 const shadowBlob = new THREE.Mesh(new THREE.CircleGeometry(.5, 24), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .25, depthWrite: false }));
 shadowBlob.rotation.x = -Math.PI/2; shadowBlob.position.y = .02; scene.add(shadowBlob);
+
 let accG = null, cape = null, curCost = null;
 function applyCostume(id){
-const c = COSTUMES.find(x => x.id === id) || COSTUMES[0]; curCost = c;
-for (const k in c.c) PM[k].color.set(c.c[k]);
-PM.accent.color.set(c.glow || '#e6e6e6');
-PM.accent.emissive.set(c.glow || '#000'); PM.accent.emissiveIntensity = c.glow ? 1.5 : 0;
-for (const k of ['top','pants','skin']) { PM[k].metalness = c.metal ? .9 : 0; PM[k].roughness = c.metal ? .3 : (k === 'pants' ? .85 : .75); }
-PM.shoes.roughness = .5; PM.bag.roughness = .6;
-if (accG) headG.remove(accG); if (cape) hips.remove(cape);
-accG = new THREE.Group(); cape = null; headG.add(accG);
-hair.visible = true; head.visible = true; eyes.forEach(e => e.visible = true); nose.visible = true; ears.forEach(e => e.visible = true);
-bag.visible = bagPocket.visible = true; bag.scale.set(1, 1, 1);
-const A = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; accG.add(m); return m; };
-if (c.acc === 'cap'){
-A(new THREE.SphereGeometry(.175, 18, 10, 0, Math.PI*2, 0, Math.PI/2), PM.cap, 0, .03, 0);
-const brim = A(new THREE.BoxGeometry(.26, .025, .16), PM.cap, 0, .04, .2); brim.rotation.x = -.15;
-} else if (c.acc === 'beanie'){
-const b = A(new THREE.SphereGeometry(.178, 18, 12, 0, Math.PI*2, 0, Math.PI*.55), PM.cap, 0, .03, .01); b.scale.y = 1.15;
-A(new THREE.TorusGeometry(.165, .03, 8, 20), PM.cap, 0, .02, 0).rotation.x = Math.PI/2;
-A(new THREE.SphereGeometry(.05, 10, 8), PM.cap, 0, .23, .02);
-} else if (c.acc === 'phones'){
-const band = A(new THREE.TorusGeometry(.18, .02, 8, 24, Math.PI), PM.bag, 0, .02, 0);
-for (const s of [-1, 1]){ const cup = A(new THREE.CylinderGeometry(.07, .07, .06, 16), PM.bag, s*.17, -.01, 0); cup.rotation.z = Math.PI/2; A(new THREE.CylinderGeometry(.04, .04, .065, 12), PM.accent, s*.178, -.01, 0).rotation.z = Math.PI/2; }
-} else if (c.acc === 'ninja'){
-A(new THREE.TorusGeometry(.168, .03, 8, 24), PM.cap, 0, .07, 0).rotation.x = Math.PI/2;
-for (const s of [-1, 1]){ const t = A(new THREE.BoxGeometry(.04, .02, .26), PM.cap, s*.05, .06, .26); t.rotation.set(-.4, s*.25, 0); }
-const mask = A(new THREE.SphereGeometry(.165, 18, 10, 0, Math.PI*2, Math.PI*.52, Math.PI*.4), PM.top, 0, 0, -.004);
-nose.visible = false;
-} else if (c.acc === 'helmet'){
-const glassMat = new THREE.MeshStandardMaterial({ color: 0xc89a30, metalness: 1, roughness: .1 });
-A(new THREE.SphereGeometry(.25, 24, 18), PM.top, 0, .01, 0);
-const v = A(new THREE.SphereGeometry(.252, 24, 18, Math.PI*1.2, Math.PI*.6, Math.PI*.3, Math.PI*.38), glassMat, 0, .01, 0);
-A(new THREE.TorusGeometry(.2, .035, 10, 24), PM.shoes, 0, -.2, 0).rotation.x = Math.PI/2;
-hair.visible = head.visible = false; eyes.forEach(e => e.visible = false); nose.visible = false; ears.forEach(e => e.visible = false);
-bag.scale.set(1.15, 1.2, 1.3);
-} else if (c.acc === 'robot'){
-const metal = new THREE.MeshStandardMaterial({ color: 0xc0c6ce, metalness: 1, roughness: .25 });
-A(new THREE.BoxGeometry(.3, .28, .3), metal, 0, .01, 0);
-const visor = new THREE.MeshStandardMaterial({ color: 0x111, emissive: 0xff3a2a, emissiveIntensity: 2.5 });
-A(new THREE.BoxGeometry(.22, .05, .02), visor, 0, .03, -.155);
-A(new THREE.CylinderGeometry(.01, .01, .16, 6), metal, .08, .22, 0);
-A(new THREE.SphereGeometry(.03, 8, 6), visor, .08, .31, 0);
-for (const s of [-1, 1]) A(new THREE.CylinderGeometry(.05, .05, .04, 12), metal, s*.165, 0, 0).rotation.z = Math.PI/2;
-hair.visible = head.visible = false; eyes.forEach(e => e.visible = false); nose.visible = false; ears.forEach(e => e.visible = false);
-} else if (c.acc === 'crown'){
-const gold = new THREE.MeshStandardMaterial({ color: 0xffc23a, metalness: 1, roughness: .2 });
-A(new THREE.CylinderGeometry(.15, .14, .09, 20, 1, true), gold, 0, .14, 0);
-for (let i = 0; i < 6; i++){ const a = i/6*Math.PI*2; A(new THREE.ConeGeometry(.03, .09, 6), gold, Math.cos(a)*.145, .22, Math.sin(a)*.145); A(new THREE.SphereGeometry(.018, 6, 4), new THREE.MeshStandardMaterial({ color: [0xff2050,0x30a0ff,0x30ff80][i%3], roughness: .1 }), Math.cos(a)*.15, .15, Math.sin(a)*.15); }
-const capeMat = new THREE.MeshStandardMaterial({ color: 0xb01030, roughness: .7, side: THREE.DoubleSide });
-const geo = new THREE.PlaneGeometry(.56, .95, 4, 8); geo.translate(0, -.475, 0);
-cape = new THREE.Mesh(geo, capeMat); cape.position.set(0, .66, .2); cape.castShadow = true; hips.add(cape);
-bag.visible = bagPocket.visible = false;
-} else if (c.acc === 'chef'){
-const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .8 });
-A(new THREE.CylinderGeometry(.15, .14, .2, 20), white, 0, .17, 0);
-const puff = A(new THREE.SphereGeometry(.19, 16, 10), white, 0, .32, 0); puff.scale.y = .6;
-} else if (c.acc === 'glasses'){
-const frame = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .3 }), lens = new THREE.MeshStandardMaterial({ color: 0x1a3a5a, metalness: .9, roughness: .05 });
-for (const s of [-1, 1]){ const l = A(new THREE.CylinderGeometry(.045, .045, .02, 16), lens, s*.058, .025, -.158); l.rotation.x = Math.PI/2; const r = A(new THREE.TorusGeometry(.046, .009, 6, 16), frame, s*.058, .025, -.16); }
-A(new THREE.BoxGeometry(.03, .01, .01), frame, 0, .03, -.165);
-for (const s of [-1, 1]) A(new THREE.BoxGeometry(.01, .012, .16), frame, s*.155, .03, -.08);
-} else if (c.acc === 'mohawk'){
-for (let i = 0; i < 6; i++){ const sp = A(new THREE.ConeGeometry(.035, .16 + Math.sin(i/5*Math.PI)*.06, 6), PM.cap, 0, .2 + Math.sin(i/5*Math.PI)*.03, -.1 + i*.045); sp.rotation.x = (i - 2.5) * .18; }
-} else if (c.acc === 'cowboy'){
-const brim = A(new THREE.CylinderGeometry(.33, .33, .02, 28), PM.cap, 0, .1, 0); brim.scale.z = .85;
-A(new THREE.CylinderGeometry(.13, .15, .17, 20), PM.cap, 0, .19, 0);
-A(new THREE.TorusGeometry(.148, .014, 6, 20), PM.bag, 0, .12, 0).rotation.x = Math.PI/2;
-} else if (c.acc === 'ears'){
-const pink = new THREE.MeshStandardMaterial({ color: 0xf5a3b5, roughness: .7 });
-for (const s of [-1, 1]){ const e = A(new THREE.ConeGeometry(.06, .13, 4), PM.cap, s*.1, .17, 0); e.rotation.z = -s*.3; const i2 = A(new THREE.ConeGeometry(.035, .08, 4), pink, s*.1, .165, -.025); i2.rotation.z = -s*.3; }
-for (const s of [-1, 1]) for (const y of [-.03, -.05]){ const w = A(new THREE.BoxGeometry(.1, .004, .004), PM.eye, s*.12, y, -.14); w.rotation.z = s*(y + .04)*3; }
-} else if (c.acc === 'horns'){
-const horn = new THREE.MeshStandardMaterial({ color: 0x2a0a10, roughness: .4 });
-for (const s of [-1, 1]){ const h = A(new THREE.ConeGeometry(.04, .15, 12), horn, s*.09, .18, -.02); h.rotation.z = -s*.45; }
-} else if (c.acc === 'pirate'){
-A(new THREE.SphereGeometry(.172, 18, 10, 0, Math.PI*2, 0, Math.PI*.48), PM.cap, 0, .02, 0);
-for (const s of [-1, 1]){ const t2 = A(new THREE.BoxGeometry(.05, .02, .2), PM.cap, s*.04, .03, .22); t2.rotation.set(-.6, s*.3, 0); }
-const patch = A(new THREE.CylinderGeometry(.04, .04, .01, 14), PM.eye, .058, .025, -.158); patch.rotation.x = Math.PI/2;
-const strap = A(new THREE.TorusGeometry(.163, .006, 4, 28), PM.eye, 0, .04, 0); strap.rotation.set(Math.PI/2, .35, 0);
-} else if (c.acc === 'wizard'){
-const brim = A(new THREE.CylinderGeometry(.3, .3, .02, 28), PM.cap, 0, .1, 0);
-const cone = A(new THREE.ConeGeometry(.16, .5, 22), PM.cap, 0, .35, .03); cone.rotation.x = .18;
-for (let i = 0; i < 4; i++) A(new THREE.OctahedronGeometry(.025), PM.accent, Math.cos(i*1.7)*.12, .18 + i*.08, -.12 + i*.02);
-} else if (c.acc === 'halo'){
-const glow = new THREE.MeshStandardMaterial({ color: 0xfff1a0, emissive: 0xffe066, emissiveIntensity: 2.2 });
-const h = A(new THREE.TorusGeometry(.13, .022, 10, 28), glow, 0, .34, 0); h.rotation.x = Math.PI/2; h.castShadow = false;
-}
+  const c = COSTUMES.find(x => x.id === id) || COSTUMES[0]; curCost = c;
+  for (const k in c.c) PM[k].color.set(c.c[k]);
+  PM.accent.color.set(c.glow || '#e6e6e6');
+  PM.accent.emissive.set(c.glow || '#000'); PM.accent.emissiveIntensity = c.glow ? 1.5 : 0;
+  for (const k of ['top','pants','skin']) { PM[k].metalness = c.metal ? .9 : 0; PM[k].roughness = c.metal ? .3 : (k === 'pants' ? .85 : .75); }
+  PM.shoes.roughness = .5; PM.bag.roughness = .6;
+  if (accG) headG.remove(accG); if (cape) hips.remove(cape);
+  accG = new THREE.Group(); cape = null; headG.add(accG);
+  hair.visible = true; head.visible = true; eyes.forEach(e => e.visible = true); nose.visible = true; ears.forEach(e => e.visible = true);
+  bag.visible = bagPocket.visible = true; bag.scale.set(1, 1, 1);
+  const A = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; accG.add(m); return m; };
+  if (c.acc === 'cap'){
+    A(new THREE.SphereGeometry(.175, 18, 10, 0, Math.PI*2, 0, Math.PI/2), PM.cap, 0, .03, 0);
+    const brim = A(new THREE.BoxGeometry(.26, .025, .16), PM.cap, 0, .04, .2); brim.rotation.x = -.15;
+  } else if (c.acc === 'beanie'){
+    const b = A(new THREE.SphereGeometry(.178, 18, 12, 0, Math.PI*2, 0, Math.PI*.55), PM.cap, 0, .03, .01); b.scale.y = 1.15;
+    A(new THREE.TorusGeometry(.165, .03, 8, 20), PM.cap, 0, .02, 0).rotation.x = Math.PI/2;
+    A(new THREE.SphereGeometry(.05, 10, 8), PM.cap, 0, .23, .02);
+  } else if (c.acc === 'phones'){
+    const band = A(new THREE.TorusGeometry(.18, .02, 8, 24, Math.PI), PM.bag, 0, .02, 0);
+    for (const s of [-1, 1]){ const cup = A(new THREE.CylinderGeometry(.07, .07, .06, 16), PM.bag, s*.17, -.01, 0); cup.rotation.z = Math.PI/2; A(new THREE.CylinderGeometry(.04, .04, .065, 12), PM.accent, s*.178, -.01, 0).rotation.z = Math.PI/2; }
+  } else if (c.acc === 'ninja'){
+    A(new THREE.TorusGeometry(.168, .03, 8, 24), PM.cap, 0, .07, 0).rotation.x = Math.PI/2;
+    for (const s of [-1, 1]){ const t = A(new THREE.BoxGeometry(.04, .02, .26), PM.cap, s*.05, .06, .26); t.rotation.set(-.4, s*.25, 0); }
+    const mask = A(new THREE.SphereGeometry(.165, 18, 10, 0, Math.PI*2, Math.PI*.52, Math.PI*.4), PM.top, 0, 0, -.004);
+    nose.visible = false;
+  } else if (c.acc === 'helmet'){
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0xc89a30, metalness: 1, roughness: .1 });
+    A(new THREE.SphereGeometry(.25, 24, 18), PM.top, 0, .01, 0);
+    const v = A(new THREE.SphereGeometry(.252, 24, 18, Math.PI*1.2, Math.PI*.6, Math.PI*.3, Math.PI*.38), glassMat, 0, .01, 0);
+    A(new THREE.TorusGeometry(.2, .035, 10, 24), PM.shoes, 0, -.2, 0).rotation.x = Math.PI/2;
+    hair.visible = head.visible = false; eyes.forEach(e => e.visible = false); nose.visible = false; ears.forEach(e => e.visible = false);
+    bag.scale.set(1.15, 1.2, 1.3);
+  } else if (c.acc === 'robot'){
+    const metal = new THREE.MeshStandardMaterial({ color: 0xc0c6ce, metalness: 1, roughness: .25 });
+    A(new THREE.BoxGeometry(.3, .28, .3), metal, 0, .01, 0);
+    const visor = new THREE.MeshStandardMaterial({ color: 0x111, emissive: 0xff3a2a, emissiveIntensity: 2.5 });
+    A(new THREE.BoxGeometry(.22, .05, .02), visor, 0, .03, -.155);
+    A(new THREE.CylinderGeometry(.01, .01, .16, 6), metal, .08, .22, 0);
+    A(new THREE.SphereGeometry(.03, 8, 6), visor, .08, .31, 0);
+    for (const s of [-1, 1]) A(new THREE.CylinderGeometry(.05, .05, .04, 12), metal, s*.165, 0, 0).rotation.z = Math.PI/2;
+    hair.visible = head.visible = false; eyes.forEach(e => e.visible = false); nose.visible = false; ears.forEach(e => e.visible = false);
+  } else if (c.acc === 'crown'){
+    const gold = new THREE.MeshStandardMaterial({ color: 0xffc23a, metalness: 1, roughness: .2 });
+    A(new THREE.CylinderGeometry(.15, .14, .09, 20, 1, true), gold, 0, .14, 0);
+    for (let i = 0; i < 6; i++){ const a = i/6*Math.PI*2; A(new THREE.ConeGeometry(.03, .09, 6), gold, Math.cos(a)*.145, .22, Math.sin(a)*.145); A(new THREE.SphereGeometry(.018, 6, 4), new THREE.MeshStandardMaterial({ color: [0xff2050,0x30a0ff,0x30ff80][i%3], roughness: .1 }), Math.cos(a)*.15, .15, Math.sin(a)*.15); }
+    const capeMat = new THREE.MeshStandardMaterial({ color: 0xb01030, roughness: .7, side: THREE.DoubleSide });
+    const geo = new THREE.PlaneGeometry(.56, .95, 4, 8); geo.translate(0, -.475, 0);
+    cape = new THREE.Mesh(geo, capeMat); cape.position.set(0, .66, .2); cape.castShadow = true; hips.add(cape);
+    bag.visible = bagPocket.visible = false;
+  } else if (c.acc === 'chef'){
+    const white = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .8 });
+    A(new THREE.CylinderGeometry(.15, .14, .2, 20), white, 0, .17, 0);
+    const puff = A(new THREE.SphereGeometry(.19, 16, 10), white, 0, .32, 0); puff.scale.y = .6;
+  } else if (c.acc === 'glasses'){
+    const frame = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: .3 }), lens = new THREE.MeshStandardMaterial({ color: 0x1a3a5a, metalness: .9, roughness: .05 });
+    for (const s of [-1, 1]){ const l = A(new THREE.CylinderGeometry(.045, .045, .02, 16), lens, s*.058, .025, -.158); l.rotation.x = Math.PI/2; const r = A(new THREE.TorusGeometry(.046, .009, 6, 16), frame, s*.058, .025, -.16); }
+    A(new THREE.BoxGeometry(.03, .01, .01), frame, 0, .03, -.165);
+    for (const s of [-1, 1]) A(new THREE.BoxGeometry(.01, .012, .16), frame, s*.155, .03, -.08);
+  } else if (c.acc === 'mohawk'){
+    for (let i = 0; i < 6; i++){ const sp = A(new THREE.ConeGeometry(.035, .16 + Math.sin(i/5*Math.PI)*.06, 6), PM.cap, 0, .2 + Math.sin(i/5*Math.PI)*.03, -.1 + i*.045); sp.rotation.x = (i - 2.5) * .18; }
+  } else if (c.acc === 'cowboy'){
+    const brim = A(new THREE.CylinderGeometry(.33, .33, .02, 28), PM.cap, 0, .1, 0); brim.scale.z = .85;
+    A(new THREE.CylinderGeometry(.13, .15, .17, 20), PM.cap, 0, .19, 0);
+    A(new THREE.TorusGeometry(.148, .014, 6, 20), PM.bag, 0, .12, 0).rotation.x = Math.PI/2;
+  } else if (c.acc === 'ears'){
+    const pink = new THREE.MeshStandardMaterial({ color: 0xf5a3b5, roughness: .7 });
+    for (const s of [-1, 1]){ const e = A(new THREE.ConeGeometry(.06, .13, 4), PM.cap, s*.1, .17, 0); e.rotation.z = -s*.3; const i2 = A(new THREE.ConeGeometry(.035, .08, 4), pink, s*.1, .165, -.025); i2.rotation.z = -s*.3; }
+    for (const s of [-1, 1]) for (const y of [-.03, -.05]){ const w = A(new THREE.BoxGeometry(.1, .004, .004), PM.eye, s*.12, y, -.14); w.rotation.z = s*(y + .04)*3; }
+  } else if (c.acc === 'horns'){
+    const horn = new THREE.MeshStandardMaterial({ color: 0x2a0a10, roughness: .4 });
+    for (const s of [-1, 1]){ const h = A(new THREE.ConeGeometry(.04, .15, 12), horn, s*.09, .18, -.02); h.rotation.z = -s*.45; }
+  } else if (c.acc === 'pirate'){
+    A(new THREE.SphereGeometry(.172, 18, 10, 0, Math.PI*2, 0, Math.PI*.48), PM.cap, 0, .02, 0);
+    for (const s of [-1, 1]){ const t2 = A(new THREE.BoxGeometry(.05, .02, .2), PM.cap, s*.04, .03, .22); t2.rotation.set(-.6, s*.3, 0); }
+    const patch = A(new THREE.CylinderGeometry(.04, .04, .01, 14), PM.eye, .058, .025, -.158); patch.rotation.x = Math.PI/2;
+    const strap = A(new THREE.TorusGeometry(.163, .006, 4, 28), PM.eye, 0, .04, 0); strap.rotation.set(Math.PI/2, .35, 0);
+  } else if (c.acc === 'wizard'){
+    const brim = A(new THREE.CylinderGeometry(.3, .3, .02, 28), PM.cap, 0, .1, 0);
+    const cone = A(new THREE.ConeGeometry(.16, .5, 22), PM.cap, 0, .35, .03); cone.rotation.x = .18;
+    for (let i = 0; i < 4; i++) A(new THREE.OctahedronGeometry(.025), PM.accent, Math.cos(i*1.7)*.12, .18 + i*.08, -.12 + i*.02);
+  } else if (c.acc === 'halo'){
+    const glow = new THREE.MeshStandardMaterial({ color: 0xfff1a0, emissive: 0xffe066, emissiveIntensity: 2.2 });
+    const h = A(new THREE.TorusGeometry(.13, .022, 10, 28), glow, 0, .34, 0); h.rotation.x = Math.PI/2; h.castShadow = false;
+  }
 }
 applyCostume(equipped);
+
+// ---------- Particles ----------
 const sparkMat = new THREE.SpriteMaterial({ map: glowTex, color: 0xffd060, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
 const sparks = [];
 for (let i = 0; i < 48; i++){ const s = new THREE.Sprite(sparkMat.clone()); s.visible = false; scene.add(s); sparks.push({ s, life: 0, v: new THREE.Vector3() }); }
 let sparkI = 0;
 function burst(x, y, z, color = 0xffd060, n = 6){
-for (let i = 0; i < n; i++){ const p = sparks[sparkI++ % sparks.length]; p.life = .5; p.s.visible = true; p.s.material.color.setHex(color); p.s.position.set(x, y, z); p.v.set((R()-.5)*4, 2 + R()*3, (R()-.5)*2); p.s.scale.setScalar(.5); }
+  for (let i = 0; i < n; i++){ const p = sparks[sparkI++ % sparks.length]; p.life = .5; p.s.visible = true; p.s.material.color.setHex(color); p.s.position.set(x, y, z); p.v.set((R()-.5)*4, 2 + R()*3, (R()-.5)*2); p.s.scale.setScalar(.5); }
 }
+
+// ---------- Ramps ----------
 const RAMP = 8, RAMP_H = 3.45, ROOF = 3.62;
 const gemMat = new THREE.MeshStandardMaterial({ color: 0x67e8f9, metalness: .3, roughness: .05, emissive: 0x0891b2, emissiveIntensity: .8, transparent: true, opacity: .92 });
 const gemGlow = new THREE.SpriteMaterial({ map: glowTex, color: 0x22d3ee, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true });
 function makeGem(){ const g = new THREE.Group(); const halo = new THREE.Sprite(gemGlow); halo.scale.set(1.8, 1.8, 1); g.add(halo); const m = new THREE.Mesh(new THREE.OctahedronGeometry(.3), gemMat); m.scale.y = 1.35; m.castShadow = true; g.add(m); return g; }
 const grateTex = tex(256, 256, (g, w, h) => {
-g.fillStyle = '#5a5e63'; g.fillRect(0, 0, w, h);
-for (let y = 0; y < h; y += 16){ g.fillStyle = '#3b3f44'; g.fillRect(0, y, w, 6); g.fillStyle = '#7b8086'; g.fillRect(0, y + 6, w, 2); }
-g.fillStyle = '#f4c21a'; g.fillRect(0, 0, 20, h); g.fillRect(w - 20, 0, 20, h);
-grime(g, w, h, 14, .25);
+  g.fillStyle = '#5a5e63'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 16){ g.fillStyle = '#3b3f44'; g.fillRect(0, y, w, 6); g.fillStyle = '#7b8086'; g.fillRect(0, y + 6, w, 2); }
+  g.fillStyle = '#f4c21a'; g.fillRect(0, 0, 20, h); g.fillRect(w - 20, 0, 20, h);
+  grime(g, w, h, 14, .25);
 }, .5, .5);
 const rampMat = new THREE.MeshStandardMaterial({ map: grateTex, roughness: .55, metalness: .7 });
 function makeRamp(){
-const shape = new THREE.Shape(); shape.moveTo(0, 0); shape.lineTo(RAMP, RAMP_H); shape.lineTo(RAMP, 0); shape.closePath();
-const geo = new THREE.ExtrudeGeometry(shape, { depth: 2.1, bevelEnabled: false });
-geo.rotateY(Math.PI/2); geo.translate(-1.05, 0, 0);
-const g = new THREE.Group();
-const m = new THREE.Mesh(geo, rampMat); m.castShadow = true; m.receiveShadow = true; g.add(m);
-return g;
+  const shape = new THREE.Shape(); shape.moveTo(0, 0); shape.lineTo(RAMP, RAMP_H); shape.lineTo(RAMP, 0); shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: 2.1, bevelEnabled: false });
+  geo.rotateY(Math.PI/2); geo.translate(-1.05, 0, 0);
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(geo, rampMat); m.castShadow = true; m.receiveShadow = true; g.add(m);
+  return g;
 }
+
+// ---------- Power-ups ----------
 const POWERS = {
-magnet: { name: 'Mıknatıs', desc: 'Yakındaki jetonları çeker', color: '#e3342f', base: 10, step: 3 },
-jet:    { name: 'Roket', desc: 'Havada uçup jeton toplar', color: '#ff8a00', base: 7, step: 1.5 },
-shoes:  { name: 'Süper Zıplama', desc: 'Trenlerin üstüne zıplarsın', color: '#22c55e', base: 10, step: 3 },
-x2:     { name: '2× Skor', desc: 'Kazandığın skor ikiye katlanır', color: '#7c3aed', base: 12, step: 3 },
+  magnet: { name: 'Mıknatıs', desc: 'Yakındaki jetonları çeker', color: '#e3342f', base: 10, step: 3 },
+  jet:    { name: 'Roket', desc: 'Havada uçup jeton toplar', color: '#ff8a00', base: 7, step: 1.5 },
+  shoes:  { name: 'Süper Zıplama', desc: 'Trenlerin üstüne zıplarsın', color: '#22c55e', base: 10, step: 3 },
+  x2:     { name: '2× Skor', desc: 'Kazandığın skor ikiye katlanır', color: '#7c3aed', base: 12, step: 3 },
 };
 const UP_PRICES = [300, 700, 1500, 3000, 6000], BOARD_PRICE = 250, BOARD_TIME = 30;
 function iconTex(kind){
-return tex(128, 128, (g, w, h) => {
-const c = kind === 'board' ? '#0ea5e9' : POWERS[kind].color;
-const gr = g.createRadialGradient(54, 48, 6, 64, 64, 62); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.25, c); gr.addColorStop(1, '#00000000');
-g.fillStyle = c; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill();
-g.strokeStyle = '#fff'; g.lineWidth = 6; g.stroke();
-g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round';
-if (kind === 'magnet'){ g.lineWidth = 16; g.beginPath(); g.arc(64, 60, 22, Math.PI, 0, true); g.stroke(); g.fillStyle = '#ddd'; g.fillRect(34, 60, 16, 16); g.fillRect(78, 60, 16, 16); }
-else if (kind === 'jet'){ g.beginPath(); g.moveTo(64, 26); g.quadraticCurveTo(84, 46, 80, 82); g.lineTo(48, 82); g.quadraticCurveTo(44, 46, 64, 26); g.fill(); g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(52, 86); g.lineTo(64, 106); g.lineTo(76, 86); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(64, 54, 7, 0, 7); g.fill(); }
-else if (kind === 'shoes'){ g.beginPath(); g.moveTo(34, 84); g.lineTo(34, 54); g.lineTo(56, 54); g.lineTo(62, 68); g.lineTo(94, 74); g.quadraticCurveTo(100, 84, 92, 86); g.closePath(); g.fill(); g.lineWidth = 5; for (let i = 0; i < 3; i++){ g.beginPath(); g.moveTo(40 - i*2, 46 - i*8); g.lineTo(60 + i*4, 40 - i*10); g.stroke(); } }
-else if (kind === 'x2'){ g.font = '900 52px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('2×', 64, 68); }
-});
+  return tex(128, 128, (g, w, h) => {
+    const c = kind === 'board' ? '#0ea5e9' : POWERS[kind].color;
+    const gr = g.createRadialGradient(54, 48, 6, 64, 64, 62); gr.addColorStop(0, '#ffffff'); gr.addColorStop(.25, c); gr.addColorStop(1, '#00000000');
+    g.fillStyle = c; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill();
+    g.strokeStyle = '#fff'; g.lineWidth = 6; g.stroke();
+    g.fillStyle = '#fff'; g.strokeStyle = '#fff'; g.lineCap = 'round'; g.lineJoin = 'round';
+    if (kind === 'magnet'){ g.lineWidth = 16; g.beginPath(); g.arc(64, 60, 22, Math.PI, 0, true); g.stroke(); g.fillStyle = '#ddd'; g.fillRect(34, 60, 16, 16); g.fillRect(78, 60, 16, 16); }
+    else if (kind === 'jet'){ g.beginPath(); g.moveTo(64, 26); g.quadraticCurveTo(84, 46, 80, 82); g.lineTo(48, 82); g.quadraticCurveTo(44, 46, 64, 26); g.fill(); g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(52, 86); g.lineTo(64, 106); g.lineTo(76, 86); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(64, 54, 7, 0, 7); g.fill(); }
+    else if (kind === 'shoes'){ g.beginPath(); g.moveTo(34, 84); g.lineTo(34, 54); g.lineTo(56, 54); g.lineTo(62, 68); g.lineTo(94, 74); g.quadraticCurveTo(100, 84, 92, 86); g.closePath(); g.fill(); g.lineWidth = 5; for (let i = 0; i < 3; i++){ g.beginPath(); g.moveTo(40 - i*2, 46 - i*8); g.lineTo(60 + i*4, 40 - i*10); g.stroke(); } }
+    else if (kind === 'x2'){ g.font = '900 52px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('2×', 64, 68); }
+  });
 }
 const POWER_MATS = {};
 for (const k of Object.keys(POWERS)) POWER_MATS[k] = new THREE.SpriteMaterial({ map: iconTex(k), transparent: true });
 function makePower(kind){
-const g = new THREE.Group();
-const halo = new THREE.Sprite(glowMat); halo.scale.set(2.2, 2.2, 1); g.add(halo);
-const s = new THREE.Sprite(POWER_MATS[kind]); s.scale.set(1.15, 1.15, 1); g.add(s);
-return g;
+  const g = new THREE.Group();
+  const halo = new THREE.Sprite(glowMat); halo.scale.set(2.2, 2.2, 1); g.add(halo);
+  const s = new THREE.Sprite(POWER_MATS[kind]); s.scale.set(1.15, 1.15, 1); g.add(s);
+  return g;
 }
+
+// ---------- Gear on the runner ----------
 const boardTex = tex(128, 512, (g, w, h) => {
-const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0b1f3a'); gr.addColorStop(1, '#3a1460'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-g.fillStyle = '#22d3ee'; for (let y = 40; y < h - 40; y += 70){ g.beginPath(); g.moveTo(10, y); g.lineTo(w - 10, y + 30); g.lineTo(w - 10, y + 44); g.lineTo(10, y + 14); g.fill(); }
-g.fillStyle = '#f472b6'; g.fillRect(w/2 - 4, 0, 8, h);
-speckle(g, w, h, 900, ['rgba(255,255,255,.15)', 'rgba(0,0,0,.25)'], 1, 2);
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0b1f3a'); gr.addColorStop(1, '#3a1460'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#22d3ee'; for (let y = 40; y < h - 40; y += 70){ g.beginPath(); g.moveTo(10, y); g.lineTo(w - 10, y + 30); g.lineTo(w - 10, y + 44); g.lineTo(10, y + 14); g.fill(); }
+  g.fillStyle = '#f472b6'; g.fillRect(w/2 - 4, 0, 8, h);
+  speckle(g, w, h, 900, ['rgba(255,255,255,.15)', 'rgba(0,0,0,.25)'], 1, 2);
 });
 const deckMat = new THREE.MeshStandardMaterial({ map: boardTex, roughness: .4, metalness: .2 });
 const edgeMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: .4, metalness: .6 });
 const underMat = new THREE.MeshStandardMaterial({ color: 0x0e7490, emissive: 0x22d3ee, emissiveIntensity: 2 });
 const boardG = new THREE.Group();
 {
-const deck = new THREE.Mesh(new THREE.BoxGeometry(.56, .06, 1.2), [edgeMat, edgeMat, deckMat, underMat, edgeMat, edgeMat]); deck.castShadow = true; boardG.add(deck);
-for (const s of [-1, 1]){ const end = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, .06, 24), [edgeMat, deckMat, underMat]); end.position.z = s*.6; end.castShadow = true; boardG.add(end); }
-const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x22d3ee, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); glow.scale.set(1.4, 2.4, 1); glow.position.y = -.12; boardG.add(glow);
+  const deck = new THREE.Mesh(new THREE.BoxGeometry(.56, .06, 1.2), [edgeMat, edgeMat, deckMat, underMat, edgeMat, edgeMat]); deck.castShadow = true; boardG.add(deck);
+  for (const s of [-1, 1]){ const end = new THREE.Mesh(new THREE.CylinderGeometry(.28, .28, .06, 24), [edgeMat, deckMat, underMat]); end.position.z = s*.6; end.castShadow = true; boardG.add(end); }
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x22d3ee, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); glow.scale.set(1.4, 2.4, 1); glow.position.y = -.12; boardG.add(glow);
 }
 boardG.position.y = .16; boardG.visible = false; player.add(boardG);
+
 const jetMetal = new THREE.MeshStandardMaterial({ color: 0xd23a2a, roughness: .35, metalness: .7 });
 const jetG = new THREE.Group();
 const flames = [];
 for (const s of [-1, 1]){
-const tank = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .46, 14), jetMetal); tank.position.set(s*.11, 0, 0); tank.castShadow = true; jetG.add(tank);
-const cap = new THREE.Mesh(new THREE.SphereGeometry(.09, 14, 8, 0, Math.PI*2, 0, Math.PI/2), jetMetal); cap.position.set(s*.11, .23, 0); jetG.add(cap);
-const noz = new THREE.Mesh(new THREE.CylinderGeometry(.06, .09, .1, 12), steel); noz.position.set(s*.11, -.28, 0); jetG.add(noz);
-const fl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a2a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); fl.position.set(s*.11, -.55, 0); fl.scale.set(.45, .9, 1); jetG.add(fl); flames.push(fl);
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, .46, 14), jetMetal); tank.position.set(s*.11, 0, 0); tank.castShadow = true; jetG.add(tank);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(.09, 14, 8, 0, Math.PI*2, 0, Math.PI/2), jetMetal); cap.position.set(s*.11, .23, 0); jetG.add(cap);
+  const noz = new THREE.Mesh(new THREE.CylinderGeometry(.06, .09, .1, 12), steel); noz.position.set(s*.11, -.28, 0); jetG.add(noz);
+  const fl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xff9a2a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); fl.position.set(s*.11, -.55, 0); fl.scale.set(.45, .9, 1); jetG.add(fl); flames.push(fl);
 }
 jetG.position.set(0, .4, .24); jetG.visible = false; hips.add(jetG);
+
 const magG = new THREE.Group();
 {
-const red = new THREE.MeshStandardMaterial({ color: 0xe3342f, roughness: .35, metalness: .4 });
-const u = new THREE.Mesh(new THREE.TorusGeometry(.09, .032, 8, 16, Math.PI), red); u.rotation.z = Math.PI; magG.add(u);
-for (const s of [-1, 1]){ const tip = new THREE.Mesh(new THREE.BoxGeometry(.066, .06, .066), steel); tip.position.set(s*.09, .03, 0); magG.add(tip); }
+  const red = new THREE.MeshStandardMaterial({ color: 0xe3342f, roughness: .35, metalness: .4 });
+  const u = new THREE.Mesh(new THREE.TorusGeometry(.09, .032, 8, 16, Math.PI), red); u.rotation.z = Math.PI; magG.add(u);
+  for (const s of [-1, 1]){ const tip = new THREE.Mesh(new THREE.BoxGeometry(.066, .06, .066), steel); tip.position.set(s*.09, .03, 0); magG.add(tip); }
 }
 magG.position.y = -.4; magG.visible = false; arms[1].el.add(magG);
+
+// ---------- Chasing guard (original design: orange hi-vis vest, white helmet) ----------
 function makeGuard(){
-const M = (c, r = .7) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
-const shirt = M(0x2d3a4f), vest = M(0xff7a1a, .55), pants = M(0x262b33), skin = M(0xb47a55), helm = M(0xf3f3f0, .35), refl = new THREE.MeshStandardMaterial({ color: 0xe6e6e6, emissive: 0x777777, roughness: .3 });
-const root = new THREE.Group(), hp = new THREE.Group(); hp.position.y = .98; root.add(hp);
-const add = (geo, mat, x, y, z, par = hp) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; par.add(m); return m; };
-add(new THREE.BoxGeometry(.42, .2, .26), pants, 0, 0, 0);
-const tor = add(new THREE.CylinderGeometry(.27, .25, .62, 14), vest, 0, .34, 0); tor.scale.z = .7;
-add(new THREE.BoxGeometry(.56, .05, .4), refl, 0, .28, 0).scale.set(1, 1, .95);
-add(new THREE.BoxGeometry(.56, .05, .4), refl, 0, .46, 0);
-const hd = new THREE.Group(); hd.position.y = .9; hp.add(hd);
-add(new THREE.SphereGeometry(.17, 16, 12), skin, 0, 0, 0, hd);
-add(new THREE.SphereGeometry(.19, 16, 10, 0, Math.PI*2, 0, Math.PI/2), helm, 0, .04, 0, hd);
-add(new THREE.BoxGeometry(.36, .02, .4), helm, 0, .04, 0, hd);
-add(new THREE.BoxGeometry(.14, .035, .03), M(0x3a2a20), 0, -.06, -.165, hd);
-for (const s of [-1, 1]) add(new THREE.SphereGeometry(.02, 6, 4), M(0x111111, .3), s*.06, .02, -.16, hd);
-const lg = [-1, 1].map(s => { const h = limb(.46, .1, .08, pants); h.position.set(s*.12, -.05, 0); hp.add(h); const k = limb(.44, .08, .065, pants); k.position.y = -.46; h.add(k); const sh = new THREE.Mesh(new THREE.BoxGeometry(.14, .1, .3), M(0x1a1a1a, .5)); sh.position.set(0, -.47, -.05); k.add(sh); return { h, k }; });
-const am = [-1, 1].map(s => { const a = limb(.32, .075, .06, shirt); a.position.set(s*.32, .6, 0); hp.add(a); const e = limb(.28, .06, .05, shirt); e.position.y = -.32; a.add(e); const hn = new THREE.Mesh(new THREE.SphereGeometry(.06, 8, 6), skin); hn.position.y = -.3; e.add(hn); return { a, e }; });
-const torch = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, .22, 10), M(0x222222, .4)); torch.rotation.x = Math.PI/2; torch.position.set(0, -.32, -.08); am[0].e.add(torch);
-return { root, hp, lg, am };
+  const M = (c, r = .7) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+  const shirt = M(0x2d3a4f), vest = M(0xff7a1a, .55), pants = M(0x262b33), skin = M(0xb47a55), helm = M(0xf3f3f0, .35), refl = new THREE.MeshStandardMaterial({ color: 0xe6e6e6, emissive: 0x777777, roughness: .3 });
+  const root = new THREE.Group(), hp = new THREE.Group(); hp.position.y = .98; root.add(hp);
+  const add = (geo, mat, x, y, z, par = hp) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; par.add(m); return m; };
+  add(new THREE.BoxGeometry(.42, .2, .26), pants, 0, 0, 0);
+  const tor = add(new THREE.CylinderGeometry(.27, .25, .62, 14), vest, 0, .34, 0); tor.scale.z = .7;
+  add(new THREE.BoxGeometry(.56, .05, .4), refl, 0, .28, 0).scale.set(1, 1, .95);
+  add(new THREE.BoxGeometry(.56, .05, .4), refl, 0, .46, 0);
+  const hd = new THREE.Group(); hd.position.y = .9; hp.add(hd);
+  add(new THREE.SphereGeometry(.17, 16, 12), skin, 0, 0, 0, hd);
+  add(new THREE.SphereGeometry(.19, 16, 10, 0, Math.PI*2, 0, Math.PI/2), helm, 0, .04, 0, hd);
+  add(new THREE.BoxGeometry(.36, .02, .4), helm, 0, .04, 0, hd);
+  add(new THREE.BoxGeometry(.14, .035, .03), M(0x3a2a20), 0, -.06, -.165, hd);
+  for (const s of [-1, 1]) add(new THREE.SphereGeometry(.02, 6, 4), M(0x111111, .3), s*.06, .02, -.16, hd);
+  const lg = [-1, 1].map(s => { const h = limb(.46, .1, .08, pants); h.position.set(s*.12, -.05, 0); hp.add(h); const k = limb(.44, .08, .065, pants); k.position.y = -.46; h.add(k); const sh = new THREE.Mesh(new THREE.BoxGeometry(.14, .1, .3), M(0x1a1a1a, .5)); sh.position.set(0, -.47, -.05); k.add(sh); return { h, k }; });
+  const am = [-1, 1].map(s => { const a = limb(.32, .075, .06, shirt); a.position.set(s*.32, .6, 0); hp.add(a); const e = limb(.28, .06, .05, shirt); e.position.y = -.32; a.add(e); const hn = new THREE.Mesh(new THREE.SphereGeometry(.06, 8, 6), skin); hn.position.y = -.3; e.add(hn); return { a, e }; });
+  const torch = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, .22, 10), M(0x222222, .4)); torch.rotation.x = Math.PI/2; torch.position.set(0, -.32, -.08); am[0].e.add(torch);
+  return { root, hp, lg, am };
 }
 const guard = makeGuard(); scene.add(guard.root); guard.root.visible = false;
+
+// ---------- Save data ----------
 let lv = Object.assign({ magnet: 0, jet: 0, shoes: 0, x2: 0 }, store.get('lv', {})), boards = store.get('boards', 2);
 const dur = k => POWERS[k].base + POWERS[k].step * lv[k];
+// ---------- Save: browser copy for speed + cloud copy so progress survives ----------
 let saveTs = store.get('ts', 0), cloudRef = null, saving = false, saveAgain = false;
 function saveData(){ return { wallet, gems, owned, equip: equipped, best, lv, boards, customOk, custom, ts: saveTs }; }
 function persist(){
-saveTs = Date.now();
-store.set('wallet', wallet); store.set('owned', owned); store.set('equip', equipped); store.set('best', best); store.set('lv', lv); store.set('boards', boards); store.set('ts', saveTs);
-store.set('gems', gems); store.set('customOk', customOk); store.set('custom', custom);
-cloudSave();
+  saveTs = Date.now();
+  store.set('wallet', wallet); store.set('owned', owned); store.set('equip', equipped); store.set('best', best); store.set('lv', lv); store.set('boards', boards); store.set('ts', saveTs);
+  store.set('gems', gems); store.set('customOk', customOk); store.set('custom', custom);
+  cloudSave();
 }
 async function cloudSave(){
-if (!cloudRef) return;
-if (saving){ saveAgain = true; return; }
-saving = true;
-try { await cloudRef.set(saveData()); $('saveNote').textContent = 'İlerlemen hesabına kaydedildi'; }
-catch (e) { $('saveNote').textContent = 'Kayıt şu an buluta gitmedi, bu cihazda duruyor'; }
-saving = false;
-if (saveAgain){ saveAgain = false; cloudSave(); }
+  if (!cloudRef) return;
+  if (saving){ saveAgain = true; return; }
+  saving = true;
+  try { await cloudRef.set(saveData()); $('saveNote').textContent = 'İlerlemen hesabına kaydedildi'; }
+  catch (e) { $('saveNote').textContent = 'Kayıt şu an buluta gitmedi, bu cihazda duruyor'; }
+  saving = false;
+  if (saveAgain){ saveAgain = false; cloudSave(); }
 }
 function loadFrom(d){
-if (typeof d.wallet === 'number') wallet = d.wallet;
-if (Array.isArray(d.owned)) owned = d.owned.filter(id => COSTUMES.some(c => c.id === id)); if (!owned.includes('sokak')) owned.unshift('sokak');
-if (typeof d.equip === 'string' && COSTUMES.some(c => c.id === d.equip) && owned.includes(d.equip)) equipped = d.equip;
-if (typeof d.best === 'number') best = d.best;
-if (d.lv && typeof d.lv === 'object') for (const k of Object.keys(lv)) lv[k] = Math.max(0, Math.min(5, +d.lv[k] || 0));
-if (typeof d.boards === 'number') boards = d.boards;
-if (typeof d.gems === 'number') gems = d.gems;
-if (d.customOk === true) customOk = true;
-if (d.custom && typeof d.custom === 'object'){ for (const k of Object.keys(custom)) if (typeof d.custom[k] === 'string') custom[k] = d.custom[k]; if (!ACC_NAMES[custom.acc]) custom.acc = 'cap'; }
-if (customOk) syncCustom();
-if (d.equip === 'ozel' && customOk) equipped = 'ozel';
-store.set('gems', gems); store.set('customOk', customOk); store.set('custom', custom);
-saveTs = d.ts || 0;
-store.set('wallet', wallet); store.set('owned', owned); store.set('equip', equipped); store.set('best', best); store.set('lv', lv); store.set('boards', boards); store.set('ts', saveTs);
-if (state === 'menu') applyCostume(equipped);
-if (state === 'shop') renderShop();
-refreshWallet();
+  if (typeof d.wallet === 'number') wallet = d.wallet;
+  if (Array.isArray(d.owned)) owned = d.owned.filter(id => COSTUMES.some(c => c.id === id)); if (!owned.includes('sokak')) owned.unshift('sokak');
+  if (typeof d.equip === 'string' && COSTUMES.some(c => c.id === d.equip) && owned.includes(d.equip)) equipped = d.equip;
+  if (typeof d.best === 'number') best = d.best;
+  if (d.lv && typeof d.lv === 'object') for (const k of Object.keys(lv)) lv[k] = Math.max(0, Math.min(5, +d.lv[k] || 0));
+  if (typeof d.boards === 'number') boards = d.boards;
+  if (typeof d.gems === 'number') gems = d.gems;
+  if (d.customOk === true) customOk = true;
+  if (d.custom && typeof d.custom === 'object'){ for (const k of Object.keys(custom)) if (typeof d.custom[k] === 'string') custom[k] = d.custom[k]; if (!ACC_NAMES[custom.acc]) custom.acc = 'cap'; }
+  if (customOk) syncCustom();
+  if (d.equip === 'ozel' && customOk) equipped = 'ozel';
+  store.set('gems', gems); store.set('customOk', customOk); store.set('custom', custom);
+  saveTs = d.ts || 0;
+  store.set('wallet', wallet); store.set('owned', owned); store.set('equip', equipped); store.set('best', best); store.set('lv', lv); store.set('boards', boards); store.set('ts', saveTs);
+  if (state === 'menu') applyCostume(equipped);
+  if (state === 'shop') renderShop();
+  refreshWallet();
 }
 (async () => {
-try {
-if (!window.claude || !window.claude.use) { $('saveNote').textContent = 'İlerlemen bu cihazda kaydediliyor'; return; }
-const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
-const uid = user ? await user.id() : null;
-if (!db || !uid){ $('saveNote').textContent = 'İlerlemen bu cihazda kaydediliyor'; return; }
-const ref = db.doc('data/users/' + uid + '/save');
-const snap = await ref.get();
-cloudRef = ref;
-const d = snap.exists ? snap.data() : null;
-if (d && (d.ts || 0) >= saveTs) { loadFrom(d); $('saveNote').textContent = 'İlerlemen hesabından yüklendi'; }
-else cloudSave();
-} catch (e) { $('saveNote').textContent = 'İlerlemen bu cihazda kaydediliyor'; }
+  try {
+    if (!window.claude || !window.claude.use) { $('saveNote').textContent = 'İlerlemen bu cihazda kaydediliyor'; return; }
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    const uid = user ? await user.id() : null;
+    if (!db || !uid){ $('saveNote').textContent = 'İlerlemen bu cihazda kaydediliyor'; return; }
+    const ref = db.doc('data/users/' + uid + '/save');
+    const snap = await ref.get();
+    cloudRef = ref;
+    const d = snap.exists ? snap.data() : null;
+    if (d && (d.ts || 0) >= saveTs) { loadFrom(d); $('saveNote').textContent = 'İlerlemen hesabından yüklendi'; }
+    else cloudSave();
+  } catch (e) { $('saveNote').textContent = 'İlerlemen bu cihazda kaydediliyor'; }
 })();
+
+
+// ---------- Game state ----------
 const LANE = 2.4, FAR = 185, G = 34;
 let state = 'menu', objs = [], laneFree, laneLast, spawnZ;
 let p, speed, dist, score, coins, stumbleT, shake, overT, mult, deathT = 0, t = 0, nextId = 0;
@@ -919,228 +981,239 @@ let reviveCost = 1, reviveT = 0;
 let T = { magnet: 0, jet: 0, shoes: 0, x2: 0 }, boardT = 0, invulT = 0, introT = 0, chD = 30, toastT = 0;
 const camPos = new THREE.Vector3(1.2, 1.6, -3.6), camLook = new THREE.Vector3(0, 1.1, 0);
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
 function clearObjs(){ for (const o of objs) scene.remove(o.mesh); objs = []; }
 function reset(){
-clearObjs(); laneFree = [0,0,0]; laneLast = [-99,-99,-99]; spawnZ = 40;
-p = { lane:0, prev:0, x:0, y:0, vy:0, roll:0, rollPh:0, ph:0, support:0, grounded:true };
-speed = 19; dist = 0; score = 0; coins = 0; stumbleT = 0; shake = 0; overT = 0; mult = 1; deathT = 0;
-T = { magnet: 0, jet: 0, shoes: 0, x2: 0 }; boardT = 0; invulT = 0; introT = 0; chD = 30; reviveCost = 1; reviveT = 0;
-player.rotation.set(0, 0, 0); player.position.set(0, 0, 0); rollG.rotation.set(0, 0, 0);
-bodyG.rotation.set(0, 0, 0); bodyG.position.y = -.55;
+  clearObjs(); laneFree = [0,0,0]; laneLast = [-99,-99,-99]; spawnZ = 40;
+  p = { lane:0, prev:0, x:0, y:0, vy:0, roll:0, rollPh:0, ph:0, support:0, grounded:true };
+  speed = 19; dist = 0; score = 0; coins = 0; stumbleT = 0; shake = 0; overT = 0; mult = 1; deathT = 0;
+  T = { magnet: 0, jet: 0, shoes: 0, x2: 0 }; boardT = 0; invulT = 0; introT = 0; chD = 30; reviveCost = 1; reviveT = 0;
+  player.rotation.set(0, 0, 0); player.position.set(0, 0, 0); rollG.rotation.set(0, 0, 0);
+  bodyG.rotation.set(0, 0, 0); bodyG.position.y = -.55;
 }
+
 const TPL = {};
 function addObj(type, lane, z, len = .4, extra = {}){
-let mesh;
-if (type === 'train'){ const key = `${extra.si}-${extra.cars}-${extra.vz ? 1 : 0}`; mesh = (TPL[key] || (TPL[key] = makeTrain(extra.si, extra.cars, !!extra.vz))).clone(); }
-else if (type === 'power') mesh = (TPL['p' + extra.kind] || (TPL['p' + extra.kind] = makePower(extra.kind))).clone();
-else mesh = (TPL[type] || (TPL[type] = type === 'low' ? makeLow() : type === 'high' ? makeHigh() : type === 'ramp' ? makeRamp() : type === 'gem' ? makeGem() : makeCoin())).clone();
-const o = { id: nextId++, type, lane, x: lane*LANE, z, len, vz: extra.vz || 0, cy: extra.cy != null ? extra.cy : (type === 'power' || type === 'gem' ? 1.3 : 1.0), kind: extra.kind, mesh };
-mesh.position.set(o.x, (type === 'coin' || type === 'power' || type === 'gem') ? o.cy : 0, -z);
-scene.add(mesh); objs.push(o);
-laneLast[lane+1] = Math.max(laneLast[lane+1], z + len);
-return o;
+  let mesh;
+  if (type === 'train'){ const key = `${extra.si}-${extra.cars}-${extra.vz ? 1 : 0}`; mesh = (TPL[key] || (TPL[key] = makeTrain(extra.si, extra.cars, !!extra.vz))).clone(); }
+  else if (type === 'power') mesh = (TPL['p' + extra.kind] || (TPL['p' + extra.kind] = makePower(extra.kind))).clone();
+  else mesh = (TPL[type] || (TPL[type] = type === 'low' ? makeLow() : type === 'high' ? makeHigh() : type === 'ramp' ? makeRamp() : type === 'gem' ? makeGem() : makeCoin())).clone();
+  const o = { id: nextId++, type, lane, x: lane*LANE, z, len, vz: extra.vz || 0, cy: extra.cy != null ? extra.cy : (type === 'power' || type === 'gem' ? 1.3 : 1.0), kind: extra.kind, mesh };
+  mesh.position.set(o.x, (type === 'coin' || type === 'power' || type === 'gem') ? o.cy : 0, -z);
+  scene.add(mesh); objs.push(o);
+  laneLast[lane+1] = Math.max(laneLast[lane+1], z + len);
+  return o;
 }
 function coinLine(lane, z, n = 5, cy = 1.0){ for (let i = 0; i < n; i++) addObj('coin', lane, z + i*2.6, .2, { cy }); }
 function coinArc(lane, z, high){ for (let i = -2; i <= 2; i++){ const d = i*1.9; addObj('coin', lane, z + d, .2, { cy: high ? .55 : 1 + 1.4*(1 - (d/4.2)**2) }); } }
 function randPower(){ const ks = Object.keys(POWERS); return ks[R()*ks.length|0]; }
 function rampTrain(l, z){
-const cars = 1 + (R()*3|0), len = cars*CAR + (cars-1)*CAR_GAP;
-addObj('ramp', l, z, RAMP);
-addObj('train', l, z + RAMP, len, { si: R()*SCHEMES.length|0, cars });
-laneFree[l+1] = z + RAMP + len + 4;
-for (let i = 0; i < 3; i++){ const zz = z + 1.2 + i*2.4; addObj('coin', l, zz, .2, { cy: 1 + RAMP_H*(zz - z)/RAMP }); }
-if (R() < .1) addObj('gem', l, z + RAMP + len*.5, .2, { cy: ROOF + 1.3 });
-else if (R() < .3 && T.jet <= 0) addObj('power', l, z + RAMP + len*.5, .2, { kind: randPower(), cy: ROOF + 1.3 });
-else coinLine(l, z + RAMP + 2, Math.floor((len - 3)/2.6), ROOF + 1);
+  const cars = 1 + (R()*3|0), len = cars*CAR + (cars-1)*CAR_GAP;
+  addObj('ramp', l, z, RAMP);
+  addObj('train', l, z + RAMP, len, { si: R()*SCHEMES.length|0, cars });
+  laneFree[l+1] = z + RAMP + len + 4;
+  for (let i = 0; i < 3; i++){ const zz = z + 1.2 + i*2.4; addObj('coin', l, zz, .2, { cy: 1 + RAMP_H*(zz - z)/RAMP }); }
+  if (R() < .1) addObj('gem', l, z + RAMP + len*.5, .2, { cy: ROOF + 1.3 });
+  else if (R() < .3 && T.jet <= 0) addObj('power', l, z + RAMP + len*.5, .2, { kind: randPower(), cy: ROOF + 1.3 });
+  else coinLine(l, z + RAMP + 2, Math.floor((len - 3)/2.6), ROOF + 1);
 }
 function spawnRow(z){
-const L = [-1, 0, 1], busy = l => laneFree[l+1] > z;
-const free = L.filter(l => !busy(l)); if (!free.length) return;
-const s = free[R()*free.length|0], diff = clamp((speed - 19) / 20, 0, 1);
-for (const l of L){
-if (busy(l)) continue;
-const r = R(), othersBusy = L.filter(m => m !== l && busy(m)).length;
-if (l === s){
-if (r < .3 && othersBusy <= 1) rampTrain(l, z);
-else if (r < .72 + .15*diff){ const high = R() < .5; addObj(high ? 'high' : 'low', l, z); coinArc(l, z, high); }
-else if (R() < .05) addObj('gem', l, z, .2);
-else if (R() < .25 && T.jet <= 0) addObj('power', l, z, .2, { kind: randPower() });
-else coinLine(l, z - 4);
-continue;
-}
-if (r < .5 && othersBusy <= 1){
-const cars = R() < .4 ? 1 : 2 + (R()*2|0), len = cars*CAR + (cars-1)*CAR_GAP;
-const moving = (z - laneLast[l+1]) > z*.4 && R() < .28 + .3*diff;
-if (!moving && R() < .3){ rampTrain(l, z); continue; }
-addObj('train', l, z, len, { si: R()*SCHEMES.length|0, cars, vz: moving ? speed*.5 : 0 });
-laneFree[l+1] = z + len + (moving ? 34 : 4);
-}
-else if (r < .68) addObj('low', l, z);
-else if (r < .84) addObj('high', l, z);
-else if (r < .94) coinLine(l, z);
-}
+  const L = [-1, 0, 1], busy = l => laneFree[l+1] > z;
+  const free = L.filter(l => !busy(l)); if (!free.length) return;
+  const s = free[R()*free.length|0], diff = clamp((speed - 19) / 20, 0, 1);
+  for (const l of L){
+    if (busy(l)) continue;
+    const r = R(), othersBusy = L.filter(m => m !== l && busy(m)).length;
+    if (l === s){
+      if (r < .3 && othersBusy <= 1) rampTrain(l, z);
+      else if (r < .72 + .15*diff){ const high = R() < .5; addObj(high ? 'high' : 'low', l, z); coinArc(l, z, high); }
+      else if (R() < .05) addObj('gem', l, z, .2);
+      else if (R() < .25 && T.jet <= 0) addObj('power', l, z, .2, { kind: randPower() });
+      else coinLine(l, z - 4);
+      continue;
+    }
+    if (r < .5 && othersBusy <= 1){
+      const cars = R() < .4 ? 1 : 2 + (R()*2|0), len = cars*CAR + (cars-1)*CAR_GAP;
+      const moving = (z - laneLast[l+1]) > z*.4 && R() < .28 + .3*diff;
+      if (!moving && R() < .3){ rampTrain(l, z); continue; }
+      addObj('train', l, z, len, { si: R()*SCHEMES.length|0, cars, vz: moving ? speed*.5 : 0 });
+      laneFree[l+1] = z + len + (moving ? 34 : 4);
+    }
+    else if (r < .68) addObj('low', l, z);
+    else if (r < .84) addObj('high', l, z);
+    else if (r < .94) coinLine(l, z);
+  }
 }
 function skyCoins(){
-let lane = p.lane;
-for (let z = 14; z < speed * dur('jet') - 10; z += 2.6){
-if (R() < .07) lane = clamp(lane + (R() < .5 ? -1 : 1), -1, 1);
-addObj('coin', lane, z, .2, { cy: 9.4 });
+  let lane = p.lane;
+  for (let z = 14; z < speed * dur('jet') - 10; z += 2.6){
+    if (R() < .07) lane = clamp(lane + (R() < .5 ? -1 : 1), -1, 1);
+    addObj('coin', lane, z, .2, { cy: 9.4 });
+  }
 }
-}
+
+// ---------- Audio ----------
 let ac = null;
 function beep(f, d = .08, type = 'square', v = .04, slide = 0){
-if (!ac) return;
-const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
-o.type = type; o.frequency.setValueAtTime(f, n); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f + slide), n + d);
-g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.0001, n + d);
-o.connect(g).connect(ac.destination); o.start(n); o.stop(n + d + .02);
+  if (!ac) return;
+  const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+  o.type = type; o.frequency.setValueAtTime(f, n); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, f + slide), n + d);
+  g.gain.setValueAtTime(v, n); g.gain.exponentialRampToValueAtTime(.0001, n + d);
+  o.connect(g).connect(ac.destination); o.start(n); o.stop(n + d + .02);
 }
 function initAudio(){ try { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch(e){} }
+
+// ---------- UI ----------
 const screens = ['menu','shop','pause','over','revive'];
 function show(name){
-for (const s of screens) $(s).hidden = s !== name;
-const playing = name === null;
-$('hud').hidden = $('mult').hidden = $('chips').hidden = $('boardBtn').hidden = !playing;
+  for (const s of screens) $(s).hidden = s !== name;
+  const playing = name === null;
+  $('hud').hidden = $('mult').hidden = $('chips').hidden = $('boardBtn').hidden = !playing;
 }
 const fmt = n => n.toLocaleString('tr-TR');
 function refreshWallet(){
-document.querySelectorAll('.walletAmt').forEach(e => e.textContent = fmt(wallet));
-document.querySelectorAll('.gemAmt').forEach(e => e.textContent = fmt(gems));
-if ($('gems')) $('gems').textContent = fmt(gems);
-$('bestTxt').textContent = best ? `Rekorun: ${fmt(best)}` : '';
-$('boardCount').textContent = boards;
+  document.querySelectorAll('.walletAmt').forEach(e => e.textContent = fmt(wallet));
+  document.querySelectorAll('.gemAmt').forEach(e => e.textContent = fmt(gems));
+  if ($('gems')) $('gems').textContent = fmt(gems);
+  $('bestTxt').textContent = best ? `Rekorun: ${fmt(best)}` : '';
+  $('boardCount').textContent = boards;
 }
 function toast(msg){ $('stumble').textContent = msg; toastT = 1.2; }
+
+// chips
 const CHIP_KINDS = ['board', 'magnet', 'jet', 'shoes', 'x2'];
 const chipEls = {};
 for (const k of CHIP_KINDS){
-const d = document.createElement('div'); d.className = 'chip'; d.hidden = true;
-const col = k === 'board' ? '#0ea5e9' : POWERS[k].color;
-d.innerHTML = `<span class="dot" style="background:${col}"></span><span>${k === 'board' ? 'Kaykay' : POWERS[k].name}</span><i><b style="background:${col}"></b></i>`;
-$('chips').appendChild(d); chipEls[k] = d;
+  const d = document.createElement('div'); d.className = 'chip'; d.hidden = true;
+  const col = k === 'board' ? '#0ea5e9' : POWERS[k].color;
+  d.innerHTML = `<span class="dot" style="background:${col}"></span><span>${k === 'board' ? 'Kaykay' : POWERS[k].name}</span><i><b style="background:${col}"></b></i>`;
+  $('chips').appendChild(d); chipEls[k] = d;
 }
 function updateChips(){
-for (const k of CHIP_KINDS){
-const v = k === 'board' ? boardT : T[k], total = k === 'board' ? BOARD_TIME : dur(k);
-chipEls[k].hidden = !(v > 0);
-if (v > 0) chipEls[k].querySelector('b').style.width = (100 * v / total) + '%';
+  for (const k of CHIP_KINDS){
+    const v = k === 'board' ? boardT : T[k], total = k === 'board' ? BOARD_TIME : dur(k);
+    chipEls[k].hidden = !(v > 0);
+    if (v > 0) chipEls[k].querySelector('b').style.width = (100 * v / total) + '%';
+  }
 }
-}
+
 let preview = equipped, tab = 'cost';
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => { tab = b.dataset.tab; renderShop(); beep(600, .04, 'triangle'); });
 function renderShop(){
-document.querySelectorAll('.tab').forEach(b => b.classList.toggle('sel', b.dataset.tab === tab));
-$('costPane').hidden = tab !== 'cost'; $('powPane').hidden = tab !== 'pow'; $('codePane').hidden = tab !== 'code';
-refreshWallet();
-if (tab === 'pow'){ renderUps(); return; }
-if (tab === 'code') return;
-renderCards(); renderMaker();
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('sel', b.dataset.tab === tab));
+  $('costPane').hidden = tab !== 'cost'; $('powPane').hidden = tab !== 'pow'; $('codePane').hidden = tab !== 'code';
+  refreshWallet();
+  if (tab === 'pow'){ renderUps(); return; }
+  if (tab === 'code') return;
+  renderCards(); renderMaker();
 }
 const priceHtml = c => c.gem ? `<span class="price gemc"><span class="gem"></span>${fmt(c.gem)}</span>` : `<span class="price"><span class="coin"></span>${fmt(c.price)}</span>`;
 const canPay = c => c.gem ? gems >= c.gem : wallet >= c.price;
 function renderCards(){
-const cards = $('cards'); cards.innerHTML = '';
-for (const c of COSTUMES){
-const b = document.createElement('button'); b.className = 'card' + (c.id === preview ? ' sel' : ''); b.type = 'button';
-const have = hasCost(c.id);
-b.innerHTML = `<div class="sw"><i style="background:${c.c.top}"></i><i style="background:${c.c.pants}"></i><i style="background:${c.c.cap}"></i></div><b>${c.name}</b>` +
-(c.id === equipped ? '<span class="owned">GİYİLİ</span>' : have ? '<span class="owned">SENİN</span>' : priceHtml(c));
-b.onclick = () => { preview = c.id; applyCostume(c.id); renderCards(); beep(700, .04, 'triangle'); };
-cards.appendChild(b);
-}
-const c = COSTUMES.find(x => x.id === preview) || COSTUMES[0], have = hasCost(c.id), btn = $('buyBtn');
-const unit = c.gem ? 'elmas' : 'jeton', cost = c.gem || c.price, bal = c.gem ? gems : wallet;
-$('costName').textContent = c.name;
-$('costMeta').textContent = c.accName + (have ? '' : ` · ${fmt(cost)} ${unit}`);
-if (c.id === equipped){ btn.textContent = 'GİYİLİ'; btn.disabled = true; }
-else if (have){ btn.textContent = 'GİY'; btn.disabled = false; }
-else if (canPay(c)){ btn.textContent = `SATIN AL · ${fmt(cost)} ${unit.toUpperCase()}`; btn.disabled = false; }
-else { btn.textContent = `${fmt(cost - bal)} ${unit.toUpperCase()} EKSİK`; btn.disabled = true; }
+  const cards = $('cards'); cards.innerHTML = '';
+  for (const c of COSTUMES){
+    const b = document.createElement('button'); b.className = 'card' + (c.id === preview ? ' sel' : ''); b.type = 'button';
+    const have = hasCost(c.id);
+    b.innerHTML = `<div class="sw"><i style="background:${c.c.top}"></i><i style="background:${c.c.pants}"></i><i style="background:${c.c.cap}"></i></div><b>${c.name}</b>` +
+      (c.id === equipped ? '<span class="owned">GİYİLİ</span>' : have ? '<span class="owned">SENİN</span>' : priceHtml(c));
+    b.onclick = () => { preview = c.id; applyCostume(c.id); renderCards(); beep(700, .04, 'triangle'); };
+    cards.appendChild(b);
+  }
+  const c = COSTUMES.find(x => x.id === preview) || COSTUMES[0], have = hasCost(c.id), btn = $('buyBtn');
+  const unit = c.gem ? 'elmas' : 'jeton', cost = c.gem || c.price, bal = c.gem ? gems : wallet;
+  $('costName').textContent = c.name;
+  $('costMeta').textContent = c.accName + (have ? '' : ` · ${fmt(cost)} ${unit}`);
+  if (c.id === equipped){ btn.textContent = 'GİYİLİ'; btn.disabled = true; }
+  else if (have){ btn.textContent = 'GİY'; btn.disabled = false; }
+  else if (canPay(c)){ btn.textContent = `SATIN AL · ${fmt(cost)} ${unit.toUpperCase()}`; btn.disabled = false; }
+  else { btn.textContent = `${fmt(cost - bal)} ${unit.toUpperCase()} EKSİK`; btn.disabled = true; }
 }
 const PART_LABELS = [['top', 'Üst'], ['pants', 'Pantolon'], ['shoes', 'Ayakkabı'], ['cap', 'Aksesuar'], ['bag', 'Çanta'], ['skin', 'Ten'], ['hair', 'Saç']];
 function renderMaker(){
-const m = $('maker'); m.innerHTML = '';
-const h = document.createElement('h3'); h.textContent = 'KENDİ KOSTÜMÜNÜ YAP'; m.appendChild(h);
-if (!customOk){
-const pTxt = document.createElement('p'); pTxt.textContent = 'Kendi renklerini ve aksesuarını seçmek için kodu gir.'; m.appendChild(pTxt);
-const row = document.createElement('div'); row.className = 'codeRow';
-row.innerHTML = '<input id="makerCode" inputmode="numeric" maxlength="8" placeholder="Kod" aria-label="Kostüm kodu"><button class="mini" id="makerOpen" type="button">AÇ</button>';
-m.appendChild(row);
-const msg = document.createElement('div'); msg.className = 'codeMsg'; msg.id = 'makerMsg'; m.appendChild(msg);
-$('makerOpen').onclick = () => {
-if ($('makerCode').value.trim() === SECRET){ customOk = true; syncCustom(); persist(); purchaseSound(); preview = 'ozel'; applyCostume('ozel'); renderCards(); renderMaker(); }
-else { $('makerMsg').textContent = 'Kod yanlış, tekrar dene.'; beep(180, .2, 'square', .04); }
-};
-return;
-}
-const grid = document.createElement('div'); grid.className = 'makerGrid';
-for (const [k, label] of PART_LABELS){
-const l = document.createElement('label'); l.className = 'swatch';
-const inp = document.createElement('input'); inp.type = 'color'; inp.id = 'mk_' + k; inp.value = custom[k];
-inp.oninput = () => { custom[k] = inp.value; syncCustom(); preview = 'ozel'; applyCostume('ozel'); };
-inp.onchange = () => { persist(); renderCards(); };
-const sp = document.createElement('span'); sp.textContent = label;
-l.appendChild(inp); l.appendChild(sp); grid.appendChild(l);
-}
-m.appendChild(grid);
-const sel = document.createElement('select'); sel.id = 'mk_acc'; sel.setAttribute('aria-label', 'Aksesuar');
-for (const [k, n] of Object.entries(ACC_NAMES)){ const o = document.createElement('option'); o.value = k; o.textContent = n; if (k === custom.acc) o.selected = true; sel.appendChild(o); }
-sel.onchange = () => { custom.acc = sel.value; syncCustom(); preview = 'ozel'; applyCostume('ozel'); persist(); renderCards(); };
-m.appendChild(sel);
-const wear = document.createElement('button'); wear.className = 'btn'; wear.type = 'button'; wear.textContent = equipped === 'ozel' ? 'GİYİLİ' : 'KOSTÜMÜMÜ GİY';
-wear.disabled = equipped === 'ozel';
-wear.onclick = () => { equipped = 'ozel'; preview = 'ozel'; applyCostume('ozel'); persist(); purchaseSound(); renderCards(); renderMaker(); };
-m.appendChild(wear);
+  const m = $('maker'); m.innerHTML = '';
+  const h = document.createElement('h3'); h.textContent = 'KENDİ KOSTÜMÜNÜ YAP'; m.appendChild(h);
+  if (!customOk){
+    const pTxt = document.createElement('p'); pTxt.textContent = 'Kendi renklerini ve aksesuarını seçmek için kodu gir.'; m.appendChild(pTxt);
+    const row = document.createElement('div'); row.className = 'codeRow';
+    row.innerHTML = '<input id="makerCode" inputmode="numeric" maxlength="8" placeholder="Kod" aria-label="Kostüm kodu"><button class="mini" id="makerOpen" type="button">AÇ</button>';
+    m.appendChild(row);
+    const msg = document.createElement('div'); msg.className = 'codeMsg'; msg.id = 'makerMsg'; m.appendChild(msg);
+    $('makerOpen').onclick = () => {
+      if ($('makerCode').value.trim() === SECRET){ customOk = true; syncCustom(); persist(); purchaseSound(); preview = 'ozel'; applyCostume('ozel'); renderCards(); renderMaker(); }
+      else { $('makerMsg').textContent = 'Kod yanlış, tekrar dene.'; beep(180, .2, 'square', .04); }
+    };
+    return;
+  }
+  const grid = document.createElement('div'); grid.className = 'makerGrid';
+  for (const [k, label] of PART_LABELS){
+    const l = document.createElement('label'); l.className = 'swatch';
+    const inp = document.createElement('input'); inp.type = 'color'; inp.id = 'mk_' + k; inp.value = custom[k];
+    inp.oninput = () => { custom[k] = inp.value; syncCustom(); preview = 'ozel'; applyCostume('ozel'); };
+    inp.onchange = () => { persist(); renderCards(); };
+    const sp = document.createElement('span'); sp.textContent = label;
+    l.appendChild(inp); l.appendChild(sp); grid.appendChild(l);
+  }
+  m.appendChild(grid);
+  const sel = document.createElement('select'); sel.id = 'mk_acc'; sel.setAttribute('aria-label', 'Aksesuar');
+  for (const [k, n] of Object.entries(ACC_NAMES)){ const o = document.createElement('option'); o.value = k; o.textContent = n; if (k === custom.acc) o.selected = true; sel.appendChild(o); }
+  sel.onchange = () => { custom.acc = sel.value; syncCustom(); preview = 'ozel'; applyCostume('ozel'); persist(); renderCards(); };
+  m.appendChild(sel);
+  const wear = document.createElement('button'); wear.className = 'btn'; wear.type = 'button'; wear.textContent = equipped === 'ozel' ? 'GİYİLİ' : 'KOSTÜMÜMÜ GİY';
+  wear.disabled = equipped === 'ozel';
+  wear.onclick = () => { equipped = 'ozel'; preview = 'ozel'; applyCostume('ozel'); persist(); purchaseSound(); renderCards(); renderMaker(); };
+  m.appendChild(wear);
 }
 $('codeBtn').onclick = () => {
-const code = $('codeIn').value.trim(), amt = Math.floor(+$('amtIn').value);
-if (code !== SECRET){ $('codeMsg').textContent = 'Kod yanlış, tekrar dene.'; beep(180, .2, 'square', .04); return; }
-if (!(amt >= 1)){ $('codeMsg').textContent = 'Kaç tane istediğini yaz (1 ile 1.000.000 arası).'; return; }
-const n = Math.min(1000000, amt);
-wallet += n; gems += n; persist(); purchaseSound(); refreshWallet();
-$('codeMsg').textContent = `+${fmt(n)} jeton ve +${fmt(n)} elmas eklendi!`;
+  const code = $('codeIn').value.trim(), amt = Math.floor(+$('amtIn').value);
+  if (code !== SECRET){ $('codeMsg').textContent = 'Kod yanlış, tekrar dene.'; beep(180, .2, 'square', .04); return; }
+  if (!(amt >= 1)){ $('codeMsg').textContent = 'Kaç tane istediğini yaz (1 ile 1.000.000 arası).'; return; }
+  const n = Math.min(1000000, amt);
+  wallet += n; gems += n; persist(); purchaseSound(); refreshWallet();
+  $('codeMsg').textContent = `+${fmt(n)} jeton ve +${fmt(n)} elmas eklendi!`;
 };
 function purchaseSound(){ initAudio(); [880, 1100, 1320].forEach((f, i) => setTimeout(() => beep(f, .12, 'triangle', .05), i*80)); }
 function renderUps(){
-const pane = $('powPane'); pane.innerHTML = '';
-const row = (col, name, desc, right) => { const d = document.createElement('div'); d.className = 'up'; d.innerHTML = `<span class="upIcon" style="background:${col}"></span><div class="upText"><b>${name}</b><span>${desc}</span></div>`; d.appendChild(right); pane.appendChild(d); };
-const bb = document.createElement('button'); bb.className = 'mini'; bb.innerHTML = `<span class="coin"></span>${fmt(BOARD_PRICE)}`; bb.disabled = wallet < BOARD_PRICE;
-bb.onclick = () => { if (wallet < BOARD_PRICE) return; wallet -= BOARD_PRICE; boards++; persist(); purchaseSound(); renderShop(); };
-row('#0ea5e9', `Uçan Kaykay · ${boards} adet`, `${BOARD_TIME} sn sürer, bir çarpmayı affeder. Oyunda K tuşu ya da sağ alttaki düğme.`, bb);
-for (const k of Object.keys(POWERS)){
-const P = POWERS[k], L = lv[k], b = document.createElement('button'); b.className = 'mini';
-const pips = '<span class="pips">' + [0,1,2,3,4].map(i => `<i class="${i < L ? 'on' : ''}"></i>`).join('') + '</span>';
-if (L >= 5){ b.textContent = 'MAKS'; b.disabled = true; }
-else { const pr = UP_PRICES[L]; b.innerHTML = `<span class="coin"></span>${fmt(pr)}`; b.disabled = wallet < pr;
-b.onclick = () => { if (wallet < pr) return; wallet -= pr; lv[k]++; persist(); purchaseSound(); renderShop(); }; }
-row(P.color, P.name, `${P.desc} · ${dur(k)} sn ${pips}`, b);
-}
+  const pane = $('powPane'); pane.innerHTML = '';
+  const row = (col, name, desc, right) => { const d = document.createElement('div'); d.className = 'up'; d.innerHTML = `<span class="upIcon" style="background:${col}"></span><div class="upText"><b>${name}</b><span>${desc}</span></div>`; d.appendChild(right); pane.appendChild(d); };
+  const bb = document.createElement('button'); bb.className = 'mini'; bb.innerHTML = `<span class="coin"></span>${fmt(BOARD_PRICE)}`; bb.disabled = wallet < BOARD_PRICE;
+  bb.onclick = () => { if (wallet < BOARD_PRICE) return; wallet -= BOARD_PRICE; boards++; persist(); purchaseSound(); renderShop(); };
+  row('#0ea5e9', `Uçan Kaykay · ${boards} adet`, `${BOARD_TIME} sn sürer, bir çarpmayı affeder. Oyunda K tuşu ya da sağ alttaki düğme.`, bb);
+  for (const k of Object.keys(POWERS)){
+    const P = POWERS[k], L = lv[k], b = document.createElement('button'); b.className = 'mini';
+    const pips = '<span class="pips">' + [0,1,2,3,4].map(i => `<i class="${i < L ? 'on' : ''}"></i>`).join('') + '</span>';
+    if (L >= 5){ b.textContent = 'MAKS'; b.disabled = true; }
+    else { const pr = UP_PRICES[L]; b.innerHTML = `<span class="coin"></span>${fmt(pr)}`; b.disabled = wallet < pr;
+      b.onclick = () => { if (wallet < pr) return; wallet -= pr; lv[k]++; persist(); purchaseSound(); renderShop(); }; }
+    row(P.color, P.name, `${P.desc} · ${dur(k)} sn ${pips}`, b);
+  }
 }
 $('buyBtn').onclick = () => {
-const c = COSTUMES.find(x => x.id === preview);
-if (!hasCost(c.id)){
-if (!canPay(c)) return;
-if (c.gem) gems -= c.gem; else wallet -= c.price;
-owned.push(c.id); persist(); purchaseSound();
-}
-equipped = c.id; persist(); renderShop();
+  const c = COSTUMES.find(x => x.id === preview);
+  if (!hasCost(c.id)){
+    if (!canPay(c)) return;
+    if (c.gem) gems -= c.gem; else wallet -= c.price;
+    owned.push(c.id); persist(); purchaseSound();
+  }
+  equipped = c.id; persist(); renderShop();
 };
 function openShop(){ initAudio(); state = 'shop'; preview = equipped; reset(); renderShop(); show('shop'); }
 function closeShop(){ applyCostume(equipped); state = 'menu'; show('menu'); refreshWallet(); }
 function toMenu(){ reset(); applyCostume(equipped); state = 'menu'; show('menu'); refreshWallet(); }
+
 function start(){
-initAudio(); applyCostume(equipped); reset(); state = 'play'; introT = 2.6; chD = 2.2; show(null); refreshWallet();
-beep(660, .1, 'triangle', .05); setTimeout(() => beep(880, .14, 'triangle', .05), 90);
+  initAudio(); applyCostume(equipped); reset(); state = 'play'; introT = 2.6; chD = 2.2; show(null); refreshWallet();
+  beep(660, .1, 'triangle', .05); setTimeout(() => beep(880, .14, 'triangle', .05), 90);
 }
 function togglePause(){
-if (state === 'play'){ state = 'pause'; show('pause'); }
-else if (state === 'pause'){ state = 'play'; show(null); last = performance.now(); }
+  if (state === 'play'){ state = 'pause'; show('pause'); }
+  else if (state === 'pause'){ state = 'play'; show(null); last = performance.now(); }
 }
 $('startBtn').onclick = start; $('againBtn').onclick = start;
+
 function cycleChar(d){
-const list = COSTUMES.filter(c => hasCost(c.id)); if (!list.length) return;
-let i = list.findIndex(c => c.id === equipped); i = (i + d + list.length) % list.length;
-equipped = list[i].id; applyCostume(equipped); persist();
+  const list = COSTUMES.filter(c => hasCost(c.id)); if (!list.length) return;
+  let i = list.findIndex(c => c.id === equipped); i = (i + d + list.length) % list.length;
+  equipped = list[i].id; applyCostume(equipped); persist();
 }
 function updateCharName(){ const c = COSTUMES.find(x => x.id === equipped); const el = $('charName'); if (el && c && el.textContent !== c.name) el.textContent = c.name; }
 $('prevChar').onclick = () => { if (state === 'menu') cycleChar(-1); };
@@ -1150,67 +1223,70 @@ $('shopBtn').onclick = openShop; $('overShop').onclick = openShop; $('shopBack')
 $('pauseBtn').onclick = togglePause; $('resumeBtn').onclick = togglePause; $('quitBtn').onclick = toMenu;
 $('boardBtn').onclick = e => { e.stopPropagation(); useBoard(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') togglePause(); });
+
 function crash(){
-state = 'dying'; overT = .9; shake = .6; deathT = 0;
-beep(150, .5, 'sawtooth', .07, -110);
+  state = 'dying'; overT = .9; shake = .6; deathT = 0;
+  beep(150, .5, 'sawtooth', .07, -110);
 }
 function offerRevive(){
-if (gems < reviveCost){ finishRun(); return; }
-state = 'revive'; reviveT = 5; show('revive'); refreshWallet();
-$('reviveBtn').textContent = `DEVAM · ${reviveCost} ELMAS`;
+  if (gems < reviveCost){ finishRun(); return; }
+  state = 'revive'; reviveT = 5; show('revive'); refreshWallet();
+  $('reviveBtn').textContent = `DEVAM · ${reviveCost} ELMAS`;
 }
 function finishRun(){
-state = 'over';
-const final = Math.floor(score), isBest = final > best;
-if (isBest) best = final;
-wallet += coins; persist();
-$('rScore').textContent = fmt(final); $('rCoins').textContent = '+' + coins; $('rBest').textContent = fmt(best);
-$('newBest').hidden = !isBest; refreshWallet(); show('over');
+  state = 'over';
+  const final = Math.floor(score), isBest = final > best;
+  if (isBest) best = final;
+  wallet += coins; persist();
+  $('rScore').textContent = fmt(final); $('rCoins').textContent = '+' + coins; $('rBest').textContent = fmt(best);
+  $('newBest').hidden = !isBest; refreshWallet(); show('over');
 }
 function revive(){
-if (state !== 'revive' || gems < reviveCost) return;
-gems -= reviveCost; reviveCost *= 2; persist();
-for (const o of objs) if (o.type !== 'coin' && o.type !== 'power' && o.type !== 'gem' && o.z < 35){ o.taken = true; scene.remove(o.mesh); }
-objs = objs.filter(o => !o.taken);
-state = 'play'; show(null); invulT = 3; stumbleT = 0; deathT = 0; shake = 0;
-rollG.rotation.x = 0; player.position.z = 0; p.vy = 0; p.roll = 0; chD = 18;
-burst(p.x, 1, 0, 0x22d3ee, 16); toast('YENİDEN!'); [600, 900, 1200, 1600].forEach((f, i) => setTimeout(() => beep(f, .12, 'sine', .05), i*70));
-last = performance.now();
+  if (state !== 'revive' || gems < reviveCost) return;
+  gems -= reviveCost; reviveCost *= 2; persist();
+  for (const o of objs) if (o.type !== 'coin' && o.type !== 'power' && o.type !== 'gem' && o.z < 35){ o.taken = true; scene.remove(o.mesh); }
+  objs = objs.filter(o => !o.taken);
+  state = 'play'; show(null); invulT = 3; stumbleT = 0; deathT = 0; shake = 0;
+  rollG.rotation.x = 0; player.position.z = 0; p.vy = 0; p.roll = 0; chD = 18;
+  burst(p.x, 1, 0, 0x22d3ee, 16); toast('YENİDEN!'); [600, 900, 1200, 1600].forEach((f, i) => setTimeout(() => beep(f, .12, 'sine', .05), i*70));
+  last = performance.now();
 }
 $('reviveBtn').onclick = revive; $('giveUpBtn').onclick = () => { if (state === 'revive') finishRun(); };
 function boardBreak(){ boardT = 0; invulT = 2; shake = .35; toast('KAYKAY KIRILDI!'); beep(300, .3, 'sawtooth', .06, -200); burst(p.x, p.y + .3, 0, 0x22d3ee, 10); }
 function stumble(){
-if (invulT > 0) return;
-if (boardT > 0){ boardBreak(); return; }
-if (stumbleT > 0){ crash(); return; }
-stumbleT = 4; shake = .25; toast('TÖKEZLEDİN!'); beep(220, .2, 'square', .05, -80);
+  if (invulT > 0) return;
+  if (boardT > 0){ boardBreak(); return; }
+  if (stumbleT > 0){ crash(); return; }
+  stumbleT = 4; shake = .25; toast('TÖKEZLEDİN!'); beep(220, .2, 'square', .05, -80);
 }
 function useBoard(){
-if (state !== 'play' || boardT > 0 || boards <= 0 || T.jet > 0) return;
-boards--; persist(); boardT = BOARD_TIME; refreshWallet();
-beep(500, .2, 'sine', .06, 500); burst(p.x, p.y + .2, 0, 0x22d3ee, 10);
+  if (state !== 'play' || boardT > 0 || boards <= 0 || T.jet > 0) return;
+  boards--; persist(); boardT = BOARD_TIME; refreshWallet();
+  beep(500, .2, 'sine', .06, 500); burst(p.x, p.y + .2, 0, 0x22d3ee, 10);
 }
 function activate(kind){
-T[kind] = dur(kind);
-if (kind === 'jet'){ skyCoins(); stumbleT = 0; toast('ROKET!'); beep(200, .6, 'sawtooth', .05, 600); }
-else { toast(POWERS[kind].name.toUpperCase() + '!'); [700, 900, 1200].forEach((f, i) => setTimeout(() => beep(f, .08, 'triangle', .05), i*60)); }
+  T[kind] = dur(kind);
+  if (kind === 'jet'){ skyCoins(); stumbleT = 0; toast('ROKET!'); beep(200, .6, 'sawtooth', .05, 600); }
+  else { toast(POWERS[kind].name.toUpperCase() + '!'); [700, 900, 1200].forEach((f, i) => setTimeout(() => beep(f, .08, 'triangle', .05), i*60)); }
 }
+
+// ---------- Input ----------
 function move(d){ if (state !== 'play') return; const nl = clamp(p.lane + d, -1, 1); if (nl !== p.lane){ p.prev = p.lane; p.lane = nl; beep(520, .05, 'triangle', .03); } }
 let jumpBuf = 0, coyote = 0;
 function doJump(){ p.vy = T.shoes > 0 ? 18.5 : 12.5; p.roll = 0; p.grounded = false; coyote = 0; jumpBuf = 0; beep(T.shoes > 0 ? 300 : 380, .16, 'square', .03, 400); }
 function jump(){ if (state !== 'play' || T.jet > 0) return; if (p.grounded || coyote > 0) doJump(); else jumpBuf = .18; }
 function roll(){ if (state !== 'play' || T.jet > 0) return; jumpBuf = 0; if (!p.grounded) p.vy = -30; if (p.roll <= 0) p.rollPh = 0; p.roll = .7; beep(200, .12, 'sawtooth', .025, -100); }
 window.addEventListener('keydown', e => {
-const k = e.key.toLowerCase();
-if (e.repeat && k !== 'p'){ if (['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k)) e.preventDefault(); return; }
-if (['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k)) e.preventDefault();
-if (k === 'arrowleft' || k === 'a') move(-1);
-else if (k === 'arrowright' || k === 'd') move(1);
-else if (k === 'arrowup' || k === 'w' || k === ' ') jump();
-else if (k === 'arrowdown' || k === 's') roll();
-else if (k === 'k' || k === 'b') useBoard();
-else if (k === 'p' || k === 'escape') togglePause();
-else if (k === 'enter' && (state === 'menu' || state === 'over')) start();
+  const k = e.key.toLowerCase();
+  if (e.repeat && k !== 'p'){ if (['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k)) e.preventDefault(); return; }
+  if (['arrowleft','arrowright','arrowup','arrowdown',' '].includes(k)) e.preventDefault();
+  if (k === 'arrowleft' || k === 'a') move(-1);
+  else if (k === 'arrowright' || k === 'd') move(1);
+  else if (k === 'arrowup' || k === 'w' || k === ' ') jump();
+  else if (k === 'arrowdown' || k === 's') roll();
+  else if (k === 'k' || k === 'b') useBoard();
+  else if (k === 'p' || k === 'escape') togglePause();
+  else if (k === 'enter' && (state === 'menu' || state === 'over')) start();
 });
 const SENS = [{ name: 'Düşük', px: 38 }, { name: 'Orta', px: 24 }, { name: 'Yüksek', px: 14 }];
 let sensI = clamp(+store.get('sens', 1) || 0, 0, 2);
@@ -1220,260 +1296,283 @@ $('sensBtn').onclick = () => { sensI = (sensI + 1) % 3; store.set('sens', sensI)
 let tracking = false, ox = 0, oy = 0, sx = 0, sy = 0, downT = 0, moved = false, lastDir = '', lastTapT = 0, pid = null;
 const appEl = $('app');
 appEl.addEventListener('pointerdown', e => {
-if (e.target.closest('button, .screen > *')) return;
-tracking = true; pid = e.pointerId; moved = false; lastDir = '';
-ox = sx = e.clientX; oy = sy = e.clientY; downT = performance.now();
+  if (e.target.closest('button, .screen > *')) return;
+  tracking = true; pid = e.pointerId; moved = false; lastDir = '';
+  ox = sx = e.clientX; oy = sy = e.clientY; downT = performance.now();
 });
 window.addEventListener('pointermove', e => {
-if (!tracking || e.pointerId !== pid) return;
-const dx = e.clientX - sx, dy = e.clientY - sy, th = SENS[sensI].px;
-if (Math.max(Math.abs(dx), Math.abs(dy)) < th) return;
-const dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx > 0 ? 'R' : 'L') : (dy < 0 ? 'U' : 'D');
-sx = e.clientX; sy = e.clientY;
-if (dir === lastDir) return;        // one long swipe = one move; change direction to chain
-lastDir = dir; moved = true;
-if (dir === 'R') move(1); else if (dir === 'L') move(-1); else if (dir === 'U') jump(); else roll();
+  if (!tracking || e.pointerId !== pid) return;
+  const dx = e.clientX - sx, dy = e.clientY - sy, th = SENS[sensI].px;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < th) return;
+  const dir = Math.abs(dx) > Math.abs(dy) * .9 ? (dx > 0 ? 'R' : 'L') : (dy < 0 ? 'U' : 'D');
+  sx = e.clientX; sy = e.clientY;
+  if (dir === lastDir) return;        // one long swipe = one move; change direction to chain
+  lastDir = dir; moved = true;
+  if (dir === 'R') move(1); else if (dir === 'L') move(-1); else if (dir === 'U') jump(); else roll();
 });
 function endTouch(e){
-if (!tracking || e.pointerId !== pid) return;
-tracking = false;
-const now = performance.now();
-if (!moved && now - downT < 250 && Math.hypot(e.clientX - ox, e.clientY - oy) < 12){
-if (now - lastTapT < 330){ useBoard(); lastTapT = 0; } else lastTapT = now;
-}
+  if (!tracking || e.pointerId !== pid) return;
+  tracking = false;
+  const now = performance.now();
+  if (!moved && now - downT < 250 && Math.hypot(e.clientX - ox, e.clientY - oy) < 12){
+    if (now - lastTapT < 330){ useBoard(); lastTapT = 0; } else lastTapT = now;
+  }
 }
 window.addEventListener('pointerup', endTouch);
 window.addEventListener('pointercancel', e => { if (e.pointerId === pid) tracking = false; });
+
+// ---------- Update ----------
 function scrollWorld(step){
-bedTex.offset.y += step * 80 / TRACK_LEN; groundTex.offset.y += step * 40 / TRACK_LEN;
-walkTex.offset.y -= step * 60 / TRACK_LEN; walkTexR.offset.y += step * 60 / TRACK_LEN;
-wallTexL.offset.x += step / 24; wallTexR.offset.x -= step / 24;
-bFront[0] += step; bFront[1] += step;
-for (const b of buildings){ b.position.z += step; if (b.position.z - b.userData.len/2 > SCEN_BACK) placeBuilding(b); }
-for (const l of lamps){ l.position.z += step; if (l.position.z > SCEN_BACK) l.position.z -= 22 * Math.ceil((SCEN_BACK - SCEN_FRONT) / 22); }
-for (const g of gantries){ g.position.z += step; if (g.position.z > SCEN_BACK) g.position.z -= 200; }
+  bedTex.offset.y += step * 80 / TRACK_LEN; groundTex.offset.y += step * 40 / TRACK_LEN;
+  walkTex.offset.y -= step * 60 / TRACK_LEN; walkTexR.offset.y += step * 60 / TRACK_LEN;
+  wallTexL.offset.x += step / 24; wallTexR.offset.x -= step / 24;
+  bFront[0] += step; bFront[1] += step;
+  for (const b of buildings){ b.position.z += step; if (b.position.z - b.userData.len/2 > SCEN_BACK) placeBuilding(b); }
+  for (const l of lamps){ l.position.z += step; if (l.position.z > SCEN_BACK) l.position.z -= 22 * Math.ceil((SCEN_BACK - SCEN_FRONT) / 22); }
+  for (const g of gantries){ g.position.z += step; if (g.position.z > SCEN_BACK) g.position.z -= 200; }
 }
+
 function pose(o){ // o: {hy, hx, l0:[hip,knee], l1:[..], a0:[sh,el], a1:[..]}
-hips.position.y = o.hy; hips.rotation.x = o.hx;
-legs[0].hip.rotation.x = o.l0[0]; legs[0].knee.rotation.x = o.l0[1];
-legs[1].hip.rotation.x = o.l1[0]; legs[1].knee.rotation.x = o.l1[1];
-arms[0].sh.rotation.x = o.a0[0]; arms[0].el.rotation.x = o.a0[1];
-arms[1].sh.rotation.x = o.a1[0]; arms[1].el.rotation.x = o.a1[1];
+  hips.position.y = o.hy; hips.rotation.x = o.hx;
+  legs[0].hip.rotation.x = o.l0[0]; legs[0].knee.rotation.x = o.l0[1];
+  legs[1].hip.rotation.x = o.l1[0]; legs[1].knee.rotation.x = o.l1[1];
+  arms[0].sh.rotation.x = o.a0[0]; arms[0].el.rotation.x = o.a0[1];
+  arms[1].sh.rotation.x = o.a1[0]; arms[1].el.rotation.x = o.a1[1];
 }
 function animateRig(dt){
-const air = !p.grounded;
-const onBoard = boardT > 0 && T.jet <= 0;
-arms.forEach(a => a.sh.rotation.z = 0); legs.forEach(l => l.hip.rotation.z = 0);
-bodyG.rotation.y = 0; bodyG.position.y = -.55; headG.rotation.y = 0;
-if (state === 'menu' || state === 'shop'){
-const b = Math.sin(t*2);
-pose({ hy: .95 + b*.008, hx: 0, l0: [0, 0], l1: [0, 0], a0: [.05 + b*.03, .25], a1: [.05 + b*.03, .25] });
-legs[0].hip.rotation.z = -.04; legs[1].hip.rotation.z = .04; arms[0].sh.rotation.z = .12; arms[1].sh.rotation.z = -.12;
-headG.rotation.y = Math.sin(t*.7)*.25; rollG.rotation.x = 0;
-if (cape) cape.rotation.x = -(.08 + b*.03);
-return;
+  const air = !p.grounded;
+  const onBoard = boardT > 0 && T.jet <= 0;
+  arms.forEach(a => a.sh.rotation.z = 0); legs.forEach(l => l.hip.rotation.z = 0);
+  bodyG.rotation.y = 0; bodyG.position.y = -.55; headG.rotation.y = 0;
+  if (state === 'menu' || state === 'shop'){
+    const b = Math.sin(t*2);
+    pose({ hy: .95 + b*.008, hx: 0, l0: [0, 0], l1: [0, 0], a0: [.05 + b*.03, .25], a1: [.05 + b*.03, .25] });
+    legs[0].hip.rotation.z = -.04; legs[1].hip.rotation.z = .04; arms[0].sh.rotation.z = .12; arms[1].sh.rotation.z = -.12;
+    headG.rotation.y = Math.sin(t*.7)*.25; rollG.rotation.x = 0;
+    if (cape) cape.rotation.x = -(.08 + b*.03);
+    return;
+  }
+  if (state === 'dying' || state === 'over' || state === 'revive') return;
+  if (T.jet > 0){
+    rollG.rotation.x = 0;
+    pose({ hy: .95, hx: -.55, l0: [-.25, -.5], l1: [-.1, -.7], a0: [.5 + Math.sin(t*6)*.1, .6], a1: [.5 - Math.sin(t*6)*.1, .6] });
+  } else if (p.roll > 0){
+    p.rollPh += dt / .7;
+    rollG.rotation.x = -p.rollPh * Math.PI * 2;
+    pose({ hy: .75, hx: -.6, l0: [1.9, -2.3], l1: [1.9, -2.3], a0: [1.4, 1.6], a1: [1.4, 1.6] });
+  } else if (air){
+    rollG.rotation.x = 0;
+    pose({ hy: .95, hx: -.1, l0: [1.1, -1.4], l1: [-.4, -.6], a0: [-.6, .9], a1: [2.2, .5] });
+    if (onBoard){ bodyG.position.y = -.35; }
+  } else if (onBoard){
+    rollG.rotation.x = 0;
+    bodyG.rotation.y = .95; bodyG.position.y = -.33;
+    const sw = Math.sin(t*3)*.06;
+    pose({ hy: .86, hx: -.08, l0: [.25, -.55], l1: [-.2, -.45], a0: [.1, .5], a1: [.1, .5] });
+    legs[0].hip.rotation.z = .22; legs[1].hip.rotation.z = -.22;
+    arms[0].sh.rotation.z = 1.0 + sw; arms[1].sh.rotation.z = -1.0 + sw;
+  } else {
+    rollG.rotation.x = 0;
+    p.ph += dt * (7 + speed * .28);
+    const s = Math.sin(p.ph), c = Math.cos(p.ph);
+    pose({ hy: .93 + Math.abs(c) * .07, hx: -.16, l0: [s * .95, -Math.max(0, -c) * 1.6 - .2], l1: [-s * .95, -Math.max(0, c) * 1.6 - .2], a0: [-s * .9, 1.1 + s*.2], a1: [s * .9, 1.1 - s*.2] });
+  }
+  if (cape) cape.rotation.x = -(.5 + Math.min(.6, speed*.015) + Math.sin(t*14)*.08 + (air || T.jet > 0 ? .3 : 0));
 }
-if (state === 'dying' || state === 'over' || state === 'revive') return;
-if (T.jet > 0){
-rollG.rotation.x = 0;
-pose({ hy: .95, hx: -.55, l0: [-.25, -.5], l1: [-.1, -.7], a0: [.5 + Math.sin(t*6)*.1, .6], a1: [.5 - Math.sin(t*6)*.1, .6] });
-} else if (p.roll > 0){
-p.rollPh += dt / .7;
-rollG.rotation.x = -p.rollPh * Math.PI * 2;
-pose({ hy: .75, hx: -.6, l0: [1.9, -2.3], l1: [1.9, -2.3], a0: [1.4, 1.6], a1: [1.4, 1.6] });
-} else if (air){
-rollG.rotation.x = 0;
-pose({ hy: .95, hx: -.1, l0: [1.1, -1.4], l1: [-.4, -.6], a0: [-.6, .9], a1: [2.2, .5] });
-if (onBoard){ bodyG.position.y = -.35; }
-} else if (onBoard){
-rollG.rotation.x = 0;
-bodyG.rotation.y = .95; bodyG.position.y = -.33;
-const sw = Math.sin(t*3)*.06;
-pose({ hy: .86, hx: -.08, l0: [.25, -.55], l1: [-.2, -.45], a0: [.1, .5], a1: [.1, .5] });
-legs[0].hip.rotation.z = .22; legs[1].hip.rotation.z = -.22;
-arms[0].sh.rotation.z = 1.0 + sw; arms[1].sh.rotation.z = -1.0 + sw;
-} else {
-rollG.rotation.x = 0;
-p.ph += dt * (7 + speed * .28);
-const s = Math.sin(p.ph), c = Math.cos(p.ph);
-pose({ hy: .93 + Math.abs(c) * .07, hx: -.16, l0: [s * .95, -Math.max(0, -c) * 1.6 - .2], l1: [-s * .95, -Math.max(0, c) * 1.6 - .2], a0: [-s * .9, 1.1 + s*.2], a1: [s * .9, 1.1 - s*.2] });
-}
-if (cape) cape.rotation.x = -(.5 + Math.min(.6, speed*.015) + Math.sin(t*14)*.08 + (air || T.jet > 0 ? .3 : 0));
-}
+
 function animateGuard(dt){
-const run = state === 'play' || state === 'dying';
-guard.ph = (guard.ph || 0) + dt * (run ? 11 : 0);
-const s = Math.sin(guard.ph), c = Math.cos(guard.ph);
-guard.hp.position.y = .98 + Math.abs(c)*.06; guard.hp.rotation.x = -.15;
-guard.lg[0].h.rotation.x = s*.9; guard.lg[1].h.rotation.x = -s*.9;
-guard.lg[0].k.rotation.x = -Math.max(0, -c)*1.4 - .2; guard.lg[1].k.rotation.x = -Math.max(0, c)*1.4 - .2;
-guard.am[0].a.rotation.x = state === 'dying' ? 1.6 : -s*.8 + .6; guard.am[0].e.rotation.x = .6;
-guard.am[1].a.rotation.x = state === 'dying' ? 1.6 : s*.8; guard.am[1].e.rotation.x = 1.0;
+  const run = state === 'play' || state === 'dying';
+  guard.ph = (guard.ph || 0) + dt * (run ? 11 : 0);
+  const s = Math.sin(guard.ph), c = Math.cos(guard.ph);
+  guard.hp.position.y = .98 + Math.abs(c)*.06; guard.hp.rotation.x = -.15;
+  guard.lg[0].h.rotation.x = s*.9; guard.lg[1].h.rotation.x = -s*.9;
+  guard.lg[0].k.rotation.x = -Math.max(0, -c)*1.4 - .2; guard.lg[1].k.rotation.x = -Math.max(0, c)*1.4 - .2;
+  guard.am[0].a.rotation.x = state === 'dying' ? 1.6 : -s*.8 + .6; guard.am[0].e.rotation.x = .6;
+  guard.am[1].a.rotation.x = state === 'dying' ? 1.6 : s*.8; guard.am[1].e.rotation.x = 1.0;
 }
+
 function updateGear(){
-const flying = T.jet > 0;
-boardG.visible = boardT > 0 && !flying && !(boardT < 3 && Math.sin(t*20) > 0);
-jetG.visible = flying;
-bag.visible = bagPocket.visible = !flying && !(curCost && curCost.acc === 'crown');
-magG.visible = T.magnet > 0;
-for (const f of flames){ const k = .8 + R()*.5; f.scale.set(.42*k, .95*k, 1); }
-PM.shoes.emissive.setHex(T.shoes > 0 ? 0x22ff66 : (curCost && curCost.glow ? 0x000000 : 0x000000));
-PM.shoes.emissiveIntensity = T.shoes > 0 ? .9 : 0;
-const blink = (invulT > 0 || stumbleT > 3.3) && Math.sin(t*30) > 0;
-bodyG.visible = !blink;
+  const flying = T.jet > 0;
+  boardG.visible = boardT > 0 && !flying && !(boardT < 3 && Math.sin(t*20) > 0);
+  jetG.visible = flying;
+  bag.visible = bagPocket.visible = !flying && !(curCost && curCost.acc === 'crown');
+  magG.visible = T.magnet > 0;
+  for (const f of flames){ const k = .8 + R()*.5; f.scale.set(.42*k, .95*k, 1); }
+  PM.shoes.emissive.setHex(T.shoes > 0 ? 0x22ff66 : (curCost && curCost.glow ? 0x000000 : 0x000000));
+  PM.shoes.emissiveIntensity = T.shoes > 0 ? .9 : 0;
+  const blink = (invulT > 0 || stumbleT > 3.3) && Math.sin(t*30) > 0;
+  bodyG.visible = !blink;
 }
+
 function update(dt){
-t += dt;
-for (const sp of sparks){ if (sp.life <= 0) continue; sp.life -= dt; sp.v.y -= 6*dt; sp.s.position.addScaledVector(sp.v, dt); sp.s.material.opacity = Math.max(0, sp.life*2); sp.s.scale.setScalar(.2 + sp.life*.6); if (sp.life <= 0) sp.s.visible = false; }
-warnMat.emissiveIntensity = Math.sin(t*10) > 0 ? 3 : .2;
-toastT = Math.max(0, toastT - dt);
-for (const o of objs){
-if (o.type === 'coin') o.mesh.rotation.y = t*3 + o.id*.4;
-if (o.type === 'power' || o.type === 'gem') o.mesh.position.y = o.cy + Math.sin(t*3 + o.id)*.12;
-if (o.type === 'gem') o.mesh.rotation.y = t*2;
+  t += dt;
+  for (const sp of sparks){ if (sp.life <= 0) continue; sp.life -= dt; sp.v.y -= 6*dt; sp.s.position.addScaledVector(sp.v, dt); sp.s.material.opacity = Math.max(0, sp.life*2); sp.s.scale.setScalar(.2 + sp.life*.6); if (sp.life <= 0) sp.s.visible = false; }
+  warnMat.emissiveIntensity = Math.sin(t*10) > 0 ? 3 : .2;
+  toastT = Math.max(0, toastT - dt);
+  for (const o of objs){
+    if (o.type === 'coin') o.mesh.rotation.y = t*3 + o.id*.4;
+    if (o.type === 'power' || o.type === 'gem') o.mesh.position.y = o.cy + Math.sin(t*3 + o.id)*.12;
+    if (o.type === 'gem') o.mesh.rotation.y = t*2;
+  }
+  animateGuard(dt);
+
+  if (state === 'menu' || state === 'shop'){
+    scrollWorld(state === 'menu' ? 2*dt : 0);
+    player.rotation.y = state === 'shop' ? Math.sin(t*.6)*.5 : .15;
+    guard.root.visible = false; boardG.visible = jetG.visible = magG.visible = false; bodyG.visible = true;
+    bag.visible = bagPocket.visible = !(curCost && curCost.acc === 'crown');
+    animateRig(dt);
+    return;
+  }
+  if (state === 'dying' || state === 'over' || state === 'revive'){
+    deathT += dt;
+    const k = Math.min(1, deathT / .5);
+    rollG.rotation.x = k * 1.35; player.position.z = Math.min(1.2, deathT*3);
+    if (player.position.y > p.support) player.position.y = Math.max(p.support, player.position.y - dt*8);
+    chD += (1.9 - chD) * Math.min(1, dt*3);
+    guard.root.position.set(p.x + .3, p.support > 1 ? 0 : 0, chD + player.position.z); guard.root.visible = p.support < 1;
+    bodyG.visible = true; jetG.visible = false;
+    shake = Math.max(0, shake - dt);
+    if (state === 'dying'){ overT -= dt; if (overT <= 0) offerRevive(); }
+    if (state === 'revive'){ reviveT -= dt; $('reviveTimer').textContent = Math.max(0, Math.ceil(reviveT)); $('reviveRing').style.setProperty('--p', Math.max(0, reviveT / 5)); if (reviveT <= 0) finishRun(); }
+    return;
+  }
+  if (state !== 'play') return;
+
+  speed = Math.min(44, speed + .38*dt);
+  const step = speed * dt;
+  dist += step; mult = 1 + Math.floor(dist / 400);
+  score += step * .6 * mult * (T.x2 > 0 ? 2 : 1);
+  scrollWorld(step);
+
+  for (const k in T) if (T[k] > 0){ T[k] -= dt; if (T[k] <= 0){ T[k] = 0; if (k === 'jet'){ invulT = Math.max(invulT, 2.2); p.vy = 0; } } }
+  if (boardT > 0){ boardT -= dt; if (boardT <= 0){ boardT = 0; toast('KAYKAY BİTTİ'); } }
+  invulT = Math.max(0, invulT - dt); introT = Math.max(0, introT - dt); stumbleT = Math.max(0, stumbleT - dt);
+  p.roll = Math.max(0, p.roll - dt);
+  { const d = p.lane*LANE - p.x; p.x += d * Math.min(1, dt*20); const mv = Math.sign(d) * Math.min(Math.abs(d), dt*4); if (Math.abs(p.lane*LANE - p.x) > Math.abs(mv)) p.x += mv; else p.x = p.lane*LANE; }
+
+  // move world objects
+  for (const o of objs){
+    if (o.mag){
+      o.z += (0 - o.z) * Math.min(1, dt*10) - step*.1;
+      o.x += (p.x - o.x) * Math.min(1, dt*10);
+      o.cy += (p.y + 1 - o.cy) * Math.min(1, dt*10);
+    } else {
+      o.z -= step + o.vz*dt;
+      if (T.magnet > 0 && o.type === 'coin' && o.z < 15 && o.z > -1 && Math.abs(o.cy - (p.y + 1)) < 5) o.mag = true;
+    }
+    o.mesh.position.x = o.x; o.mesh.position.z = -o.z;
+    if (o.type === 'coin') o.mesh.position.y = o.cy;
+  }
+  objs = objs.filter(o => { const keep = o.z + o.len > -14 && !o.taken; if (!keep) scene.remove(o.mesh); return keep; });
+  for (let i = 0; i < 3; i++){ laneFree[i] -= step; laneLast[i] -= step; }
+  spawnZ -= step;
+  while (spawnZ < FAR){ spawnRow(spawnZ); spawnZ += 13 + speed*.5 + R()*8; }
+
+  // vertical physics with train roofs and ramps
+  let support = 0, blocked = null;
+  if (T.jet > 0){ p.y += (8.6 - p.y) * Math.min(1, dt*2.5); p.vy = 0; }
+  else {
+    for (const o of objs){
+      if (o.type !== 'train' && o.type !== 'ramp') continue;
+      if (o.z > .25 || o.z + o.len < -.3) continue;
+      const dx = Math.abs(p.x - o.x); if (dx > 1.15) continue;
+      const top = o.type === 'ramp' ? RAMP_H * clamp(-o.z / o.len, 0, 1) : ROOF;
+      if (p.y >= top - .65){ if (dx < 1.05) support = Math.max(support, top); }
+      else if (!o.ignore && !blocked) blocked = o;
+    }
+    if (p.y > support + .001 || p.vy > 0){ p.vy -= G*dt; p.y += p.vy*dt; if (p.y < support){ p.y = support; p.vy = 0; } }
+    else { p.y = support; p.vy = 0; }
+  }
+  p.support = support;
+  p.grounded = T.jet <= 0 && p.y - support < .03 && p.vy <= 0;
+  if (p.grounded) coyote = .11; else coyote = Math.max(0, coyote - dt);
+  jumpBuf = Math.max(0, jumpBuf - dt);
+  if (jumpBuf > 0 && p.grounded) doJump();
+
+  if (blocked){
+    const sideways = Math.abs(p.x - p.lane*LANE) > .3 && Math.abs(p.x - blocked.x) > .5;
+    if (sideways){ blocked.ignore = true; p.lane = p.prev; stumble(); }
+    else if (invulT > 0 || boardT > 0){
+      if (invulT <= 0) boardBreak();
+      if (blocked.type === 'train'){ p.y = ROOF; p.vy = 0; } else blocked.ignore = true;
+    }
+    else { crash(); }
+  }
+
+  if (state === 'play') for (const o of objs){
+    const dx = Math.abs(p.x - o.x);
+    if (o.type === 'coin' || o.type === 'power' || o.type === 'gem'){
+      const near = o.mag ? (Math.abs(o.z) < .8 && dx < .8) : (dx < 1.0 && Math.abs(o.z) < .9 && Math.abs(o.cy - (p.y + .9)) < 1.3);
+      if (!near) continue;
+      o.taken = true; scene.remove(o.mesh);
+      if (o.type === 'coin'){ coins++; score += 5*mult*(T.x2 > 0 ? 2 : 1); burst(o.x, o.cy, -o.z); beep(1300 + (coins%5)*110, .06, 'square', .022); }
+      else if (o.type === 'gem'){ gems++; persist(); toast('+1 ELMAS'); burst(o.x, o.cy, -o.z, 0x22d3ee, 14); [1200, 1600, 2000].forEach((f, i) => setTimeout(() => beep(f, .1, 'sine', .05), i*60)); refreshWallet(); }
+      else { activate(o.kind); burst(o.x, o.cy, -o.z, 0xffffff, 12); }
+      continue;
+    }
+    if (o.type !== 'low' && o.type !== 'high') continue;
+    if (o.ignore || T.jet > 0 || invulT > 0) continue;
+    if (dx > 1.12 || o.z > .35 || o.z + o.len < -.35) continue;
+    const hit = o.type === 'low' ? p.y < .82 : (!(p.roll > 0 && p.y < .75) && p.y < 2.4);
+    if (!hit) continue;
+    o.ignore = true;
+    const sideways = Math.abs(p.x - p.lane*LANE) > .3 && Math.abs(p.x - o.x) > .5;
+    if (sideways){ p.lane = p.prev; stumble(); }
+    else if (boardT > 0) boardBreak();
+    else { crash(); break; }
+  }
+
+  player.position.set(p.x, p.y, 0);
+  player.rotation.set(0, -(p.lane*LANE - p.x) * .12, -(p.lane*LANE - p.x) * .1);
+  updateGear();
+  animateRig(dt);
+
+  const chase = (introT > 0 || stumbleT > 0) && T.jet <= 0;
+  chD += ((chase ? 2.3 : 18) - chD) * Math.min(1, dt * (chase ? 3 : .7));
+  guard.root.position.set(p.x * .9, 0, chD);
+  guard.root.visible = chD < 14;
 }
-animateGuard(dt);
-if (state === 'menu' || state === 'shop'){
-scrollWorld(state === 'menu' ? 2*dt : 0);
-player.rotation.y = state === 'shop' ? Math.sin(t*.6)*.5 : .15;
-guard.root.visible = false; boardG.visible = jetG.visible = magG.visible = false; bodyG.visible = true;
-bag.visible = bagPocket.visible = !(curCost && curCost.acc === 'crown');
-animateRig(dt);
-return;
-}
-if (state === 'dying' || state === 'over' || state === 'revive'){
-deathT += dt;
-const k = Math.min(1, deathT / .5);
-rollG.rotation.x = k * 1.35; player.position.z = Math.min(1.2, deathT*3);
-if (player.position.y > p.support) player.position.y = Math.max(p.support, player.position.y - dt*8);
-chD += (1.9 - chD) * Math.min(1, dt*3);
-guard.root.position.set(p.x + .3, p.support > 1 ? 0 : 0, chD + player.position.z); guard.root.visible = p.support < 1;
-bodyG.visible = true; jetG.visible = false;
-shake = Math.max(0, shake - dt);
-if (state === 'dying'){ overT -= dt; if (overT <= 0) offerRevive(); }
-if (state === 'revive'){ reviveT -= dt; $('reviveTimer').textContent = Math.max(0, Math.ceil(reviveT)); $('reviveRing').style.setProperty('--p', Math.max(0, reviveT / 5)); if (reviveT <= 0) finishRun(); }
-return;
-}
-if (state !== 'play') return;
-speed = Math.min(44, speed + .38*dt);
-const step = speed * dt;
-dist += step; mult = 1 + Math.floor(dist / 400);
-score += step * .6 * mult * (T.x2 > 0 ? 2 : 1);
-scrollWorld(step);
-for (const k in T) if (T[k] > 0){ T[k] -= dt; if (T[k] <= 0){ T[k] = 0; if (k === 'jet'){ invulT = Math.max(invulT, 2.2); p.vy = 0; } } }
-if (boardT > 0){ boardT -= dt; if (boardT <= 0){ boardT = 0; toast('KAYKAY BİTTİ'); } }
-invulT = Math.max(0, invulT - dt); introT = Math.max(0, introT - dt); stumbleT = Math.max(0, stumbleT - dt);
-p.roll = Math.max(0, p.roll - dt);
-{ const d = p.lane*LANE - p.x; p.x += d * Math.min(1, dt*20); const mv = Math.sign(d) * Math.min(Math.abs(d), dt*4); if (Math.abs(p.lane*LANE - p.x) > Math.abs(mv)) p.x += mv; else p.x = p.lane*LANE; }
-for (const o of objs){
-if (o.mag){
-o.z += (0 - o.z) * Math.min(1, dt*10) - step*.1;
-o.x += (p.x - o.x) * Math.min(1, dt*10);
-o.cy += (p.y + 1 - o.cy) * Math.min(1, dt*10);
-} else {
-o.z -= step + o.vz*dt;
-if (T.magnet > 0 && o.type === 'coin' && o.z < 15 && o.z > -1 && Math.abs(o.cy - (p.y + 1)) < 5) o.mag = true;
-}
-o.mesh.position.x = o.x; o.mesh.position.z = -o.z;
-if (o.type === 'coin') o.mesh.position.y = o.cy;
-}
-objs = objs.filter(o => { const keep = o.z + o.len > -14 && !o.taken; if (!keep) scene.remove(o.mesh); return keep; });
-for (let i = 0; i < 3; i++){ laneFree[i] -= step; laneLast[i] -= step; }
-spawnZ -= step;
-while (spawnZ < FAR){ spawnRow(spawnZ); spawnZ += 13 + speed*.5 + R()*8; }
-let support = 0, blocked = null;
-if (T.jet > 0){ p.y += (8.6 - p.y) * Math.min(1, dt*2.5); p.vy = 0; }
-else {
-for (const o of objs){
-if (o.type !== 'train' && o.type !== 'ramp') continue;
-if (o.z > .25 || o.z + o.len < -.3) continue;
-const dx = Math.abs(p.x - o.x); if (dx > 1.15) continue;
-const top = o.type === 'ramp' ? RAMP_H * clamp(-o.z / o.len, 0, 1) : ROOF;
-if (p.y >= top - .65){ if (dx < 1.05) support = Math.max(support, top); }
-else if (!o.ignore && !blocked) blocked = o;
-}
-if (p.y > support + .001 || p.vy > 0){ p.vy -= G*dt; p.y += p.vy*dt; if (p.y < support){ p.y = support; p.vy = 0; } }
-else { p.y = support; p.vy = 0; }
-}
-p.support = support;
-p.grounded = T.jet <= 0 && p.y - support < .03 && p.vy <= 0;
-if (p.grounded) coyote = .11; else coyote = Math.max(0, coyote - dt);
-jumpBuf = Math.max(0, jumpBuf - dt);
-if (jumpBuf > 0 && p.grounded) doJump();
-if (blocked){
-const sideways = Math.abs(p.x - p.lane*LANE) > .3 && Math.abs(p.x - blocked.x) > .5;
-if (sideways){ blocked.ignore = true; p.lane = p.prev; stumble(); }
-else if (invulT > 0 || boardT > 0){
-if (invulT <= 0) boardBreak();
-if (blocked.type === 'train'){ p.y = ROOF; p.vy = 0; } else blocked.ignore = true;
-}
-else { crash(); }
-}
-if (state === 'play') for (const o of objs){
-const dx = Math.abs(p.x - o.x);
-if (o.type === 'coin' || o.type === 'power' || o.type === 'gem'){
-const near = o.mag ? (Math.abs(o.z) < .8 && dx < .8) : (dx < 1.0 && Math.abs(o.z) < .9 && Math.abs(o.cy - (p.y + .9)) < 1.3);
-if (!near) continue;
-o.taken = true; scene.remove(o.mesh);
-if (o.type === 'coin'){ coins++; score += 5*mult*(T.x2 > 0 ? 2 : 1); burst(o.x, o.cy, -o.z); beep(1300 + (coins%5)*110, .06, 'square', .022); }
-else if (o.type === 'gem'){ gems++; persist(); toast('+1 ELMAS'); burst(o.x, o.cy, -o.z, 0x22d3ee, 14); [1200, 1600, 2000].forEach((f, i) => setTimeout(() => beep(f, .1, 'sine', .05), i*60)); refreshWallet(); }
-else { activate(o.kind); burst(o.x, o.cy, -o.z, 0xffffff, 12); }
-continue;
-}
-if (o.type !== 'low' && o.type !== 'high') continue;
-if (o.ignore || T.jet > 0 || invulT > 0) continue;
-if (dx > 1.12 || o.z > .35 || o.z + o.len < -.35) continue;
-const hit = o.type === 'low' ? p.y < .82 : (!(p.roll > 0 && p.y < .75) && p.y < 2.4);
-if (!hit) continue;
-o.ignore = true;
-const sideways = Math.abs(p.x - p.lane*LANE) > .3 && Math.abs(p.x - o.x) > .5;
-if (sideways){ p.lane = p.prev; stumble(); }
-else if (boardT > 0) boardBreak();
-else { crash(); break; }
-}
-player.position.set(p.x, p.y, 0);
-player.rotation.set(0, -(p.lane*LANE - p.x) * .12, -(p.lane*LANE - p.x) * .1);
-updateGear();
-animateRig(dt);
-const chase = (introT > 0 || stumbleT > 0) && T.jet <= 0;
-chD += ((chase ? 2.3 : 18) - chD) * Math.min(1, dt * (chase ? 3 : .7));
-guard.root.position.set(p.x * .9, 0, chD);
-guard.root.visible = chD < 14;
-}
+
+// ---------- Camera & render ----------
 const tmpV = new THREE.Vector3();
 function updateCamera(dt){
-const aspect = camera.aspect, narrow = aspect < .8;
-let pos, look, fov;
-if (state === 'menu' || state === 'shop'){
-const zoom = state === 'shop' ? 1 : 1.2;
-pos = tmpV.set(.9*zoom, 1.3, -3.2*zoom - (narrow ? 1.8 : 0));
-look = new THREE.Vector3(0, narrow ? (state === 'shop' ? .35 : .6) : (state === 'shop' ? .75 : .95), 0);
-fov = narrow ? 58 : 45;
-} else {
-const px = player.position.x, py = player.position.y;
-pos = tmpV.set(px*.65, (narrow ? 5.0 : 3.6) + py*.8, narrow ? 9.5 : 6.4);
-look = new THREE.Vector3(px*.8, 1.1 + py*.85, -12);
-const base = Math.min(82, Math.max(58, 2 * Math.atan(Math.tan(26 * Math.PI/180) / aspect) * 180/Math.PI));
-fov = base + (state === 'play' ? (speed - 19)*.3 + (T.jet > 0 ? 6 : 0) : 0);
+  const aspect = camera.aspect, narrow = aspect < .8;
+  let pos, look, fov;
+  if (state === 'menu' || state === 'shop'){
+    const zoom = state === 'shop' ? 1 : 1.2;
+    pos = tmpV.set(.9*zoom, 1.3, -3.2*zoom - (narrow ? 1.8 : 0));
+    look = new THREE.Vector3(0, narrow ? (state === 'shop' ? .35 : .6) : (state === 'shop' ? .75 : .95), 0);
+    fov = narrow ? 58 : 45;
+  } else {
+    const px = player.position.x, py = player.position.y;
+    pos = tmpV.set(px*.65, (narrow ? 5.0 : 3.6) + py*.8, narrow ? 9.5 : 6.4);
+    look = new THREE.Vector3(px*.8, 1.1 + py*.85, -12);
+    const base = Math.min(82, Math.max(58, 2 * Math.atan(Math.tan(26 * Math.PI/180) / aspect) * 180/Math.PI));
+    fov = base + (state === 'play' ? (speed - 19)*.3 + (T.jet > 0 ? 6 : 0) : 0);
+  }
+  const k = Math.min(1, dt * (state === 'play' ? 8 : 3));
+  camPos.lerp(pos, k); camLook.lerp(look, k);
+  camera.position.copy(camPos);
+  if (shake > 0) camera.position.add(new THREE.Vector3((R()-.5)*shake*.5, (R()-.5)*shake*.5, 0));
+  camera.lookAt(camLook);
+  camera.fov += (fov - camera.fov) * k; camera.updateProjectionMatrix();
+  sky.position.copy(camera.position);
+  sun.position.set(player.position.x + 28, 42, player.position.z + 22);
+  sun.target.position.set(player.position.x, 0, player.position.z - 14);
+  const sup = state === 'menu' || state === 'shop' ? 0 : (p ? p.support : 0);
+  shadowBlob.position.set(player.position.x, sup + .03, player.position.z);
+  const sc = 1 / (1 + Math.max(0, player.position.y - sup) * .3); shadowBlob.scale.set(sc, sc, sc);
 }
-const k = Math.min(1, dt * (state === 'play' ? 8 : 3));
-camPos.lerp(pos, k); camLook.lerp(look, k);
-camera.position.copy(camPos);
-if (shake > 0) camera.position.add(new THREE.Vector3((R()-.5)*shake*.5, (R()-.5)*shake*.5, 0));
-camera.lookAt(camLook);
-camera.fov += (fov - camera.fov) * k; camera.updateProjectionMatrix();
-sky.position.copy(camera.position);
-sun.position.set(player.position.x + 28, 42, player.position.z + 22);
-sun.target.position.set(player.position.x, 0, player.position.z - 14);
-const sup = state === 'menu' || state === 'shop' ? 0 : (p ? p.support : 0);
-shadowBlob.position.set(player.position.x, sup + .03, player.position.z);
-const sc = 1 / (1 + Math.max(0, player.position.y - sup) * .3); shadowBlob.scale.set(sc, sc, sc);
-}
+
 function resize(){
-const w = cv.clientWidth, h = cv.clientHeight;
-renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  const w = cv.clientWidth, h = cv.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 window.addEventListener('resize', resize);
+
+
+// ---------- Kar yağışı (yılbaşı teması) ----------
 const SNOW_N = MOBILE ? 500 : 1000, SNOW_BOX = 60;
 const snowGeo = new THREE.BufferGeometry(), snowPos = new Float32Array(SNOW_N * 3), snowSpd = new Float32Array(SNOW_N);
 for (let i = 0; i < SNOW_N; i++){ snowPos[i*3] = (Math.random() - .5) * SNOW_BOX * 2; snowPos[i*3+1] = Math.random() * 30; snowPos[i*3+2] = -Math.random() * 90 + 10; snowSpd[i] = 1.5 + Math.random() * 2.5; }
@@ -1482,29 +1581,30 @@ const snowTex = (() => { const c = document.createElement('canvas'); c.width = c
 const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ map: snowTex, size: .28, opacity: .8, transparent: true, depthWrite: false, fog: false }));
 snow.frustumCulled = false; scene.add(snow);
 function updateSnow(dt, now){
-snow.position.set(camera.position.x, 0, camera.position.z);
-for (let i = 0; i < SNOW_N; i++){
-snowPos[i*3+1] -= snowSpd[i] * dt; snowPos[i*3] += Math.sin(now * .001 + i) * .4 * dt;
-if (snowPos[i*3+1] < 0) snowPos[i*3+1] = 30;
-}
-snowGeo.attributes.position.needsUpdate = true;
+  snow.position.set(camera.position.x, 0, camera.position.z);
+  for (let i = 0; i < SNOW_N; i++){
+    snowPos[i*3+1] -= snowSpd[i] * dt; snowPos[i*3] += Math.sin(now * .001 + i) * .4 * dt;
+    if (snowPos[i*3+1] < 0) snowPos[i*3+1] = 30;
+  }
+  snowGeo.attributes.position.needsUpdate = true;
 }
 let last = performance.now(), hudT = 0;
 function frame(now){
-const dt = Math.min(.05, (now - last) / 1000); last = now;
-update(dt); updateCamera(dt); updateSnow(dt, now);
-renderer.render(scene, camera);
-if (state === 'play' || state === 'dying'){
-$('score').textContent = fmt(Math.floor(score)); $('coins').textContent = coins;
-$('mult').textContent = `×${mult * (T.x2 > 0 ? 2 : 1)} ÇARPAN`;
-hudT += dt; if (hudT > .1){ hudT = 0; updateChips(); }
-$('boardBtn').disabled = boards <= 0 || boardT > 0 || T.jet > 0;
-}
-$('stumble').classList.toggle('on', toastT > 0 && state === 'play');
-requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  update(dt); updateCamera(dt); updateSnow(dt, now);
+  renderer.render(scene, camera);
+  if (state === 'play' || state === 'dying'){
+    $('score').textContent = fmt(Math.floor(score)); $('coins').textContent = coins;
+    $('mult').textContent = `×${mult * (T.x2 > 0 ? 2 : 1)} ÇARPAN`;
+    hudT += dt; if (hudT > .1){ hudT = 0; updateChips(); }
+    $('boardBtn').disabled = boards <= 0 || boardT > 0 || T.jet > 0;
+  }
+  $('stumble').classList.toggle('on', toastT > 0 && state === 'play');
+  requestAnimationFrame(frame);
 }
 resize(); reset(); show('menu'); refreshWallet();
 requestAnimationFrame(frame);
 })();
 </script>
+
 </body></html>
